@@ -22,11 +22,13 @@ function copyText(t){
   return(navigator.clipboard&&window.isSecureContext)?navigator.clipboard.writeText(t).catch(function(){return legacyCopy(t);}):legacyCopy(t);
 }
 document.querySelectorAll('[data-copy-email]').forEach(function(btn){
-  var lbl=btn.querySelector('.copy-label')||btn,orig=lbl.textContent,tm;
+  var lbl=btn.querySelector('.copy-label')||btn,orig=lbl.textContent,cl=btn.getAttribute('data-copied-label')||'Copied',tm;
   btn.addEventListener('click',function(){
+    var w=btn.getBoundingClientRect().width;
     copyText(E).then(function(){
-      btn.setAttribute('data-copied','true');lbl.textContent='Copied';
-      clearTimeout(tm);tm=setTimeout(function(){btn.removeAttribute('data-copied');lbl.textContent=orig;},1800);
+      if(w)btn.style.minWidth=Math.ceil(w)+'px';
+      btn.setAttribute('data-copied','true');lbl.textContent=cl;
+      clearTimeout(tm);tm=setTimeout(function(){btn.removeAttribute('data-copied');lbl.textContent=orig;btn.style.minWidth='';},1800);
     }).catch(function(){});
   });
 });
@@ -107,10 +109,16 @@ document.querySelectorAll('[data-open-audit]').forEach(function(btn){
 });
 if(cBtn&&dlg)cBtn.addEventListener('click',function(){dlg.close();});
 if(dlg)dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
-if(dBtn)dBtn.addEventListener('click',function(){
-  var d=getDraft();
-  copyText('To: '+E+'\nSubject: '+d.s+'\n\n'+d.b).then(function(){if(st)st.textContent='Email draft copied.';})
-  .catch(function(){if(st)st.textContent='Copy blocked. Use Open in Email App.';});
-});
+if(dBtn){
+  var dLbl=dBtn.querySelector('.copy-label')||dBtn,dOrig=dLbl.textContent,dTm;
+  dBtn.addEventListener('click',function(){
+    var d=getDraft();
+    copyText('To: '+E+'\nSubject: '+d.s+'\n\n'+d.b).then(function(){
+      dBtn.setAttribute('data-copied','true');dLbl.textContent='Email draft copied';
+      if(st)st.textContent='';
+      clearTimeout(dTm);dTm=setTimeout(function(){dBtn.removeAttribute('data-copied');dLbl.textContent=dOrig;},2000);
+    }).catch(function(){if(st)st.textContent='Copy blocked. Use Open in email app.';});
+  });
+}
 syncMail();
 })();
