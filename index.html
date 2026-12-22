@@ -1,48 +1,255 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aum Vasava, Shopify Tracking Consultancy</title>
-  <meta name="description" content="Fixed-price Shopify Checkout Extensibility, Web Pixels, Consent Mode v2, and duplicate tag cleanup for mid-market DTC brands and boutique paid-media agencies.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aum Vasava: Shopify Technical Tracking &amp; Storefront Speed</title>
+  <meta name="description" content="Fixed-price Shopify Checkout Extensibility, Web Pixels, Consent Mode v2, and duplicate tag cleanup for US/UK DTC brands and paid-media agencies.">
   <link rel="canonical" href="https://aumvasava.me/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aumvasava.me/">
-  <meta property="og:title" content="Aum Vasava, Shopify Tracking Consultancy">
-  <meta property="og:description" content="Fix broken Shopify tracking before ad spend leaks. Checkout Extensibility, Web Pixels, Consent Mode v2, and duplicate tag cleanup.">
-  <meta name="theme-color" content="#FAFAF9">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230F766E'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='ui-monospace,monospace' font-size='14' font-weight='600' fill='%23FFFFFF'%3EAV%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Aum Vasava: Shopify Technical Tracking &amp; Storefront Speed">
+  <meta property="og:description" content="Fix broken Shopify attribution and theme bloat before the March 1, 2027 ScriptTag cutoff. Fixed-price 3-5 day engineering fixes with zero app lock-in.">
+  <meta name="theme-color" content="#0F1011">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563EB'/%3E%3Cpath d='M9 22L14 10h2.5L21.5 22h-2.4l-1.1-3h-5.4l-1.1 3H9zm4.3-5h3.9l-1.95-5.3L13.3 17z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', theme === 'light' ? '#FAFAFA' : '#0F1011');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top">Aum Vasava</a>
-      <nav class="header-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#proof">Proof</a></li>
-          <li><a href="#packages">Packages</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-        <a class="btn btn-primary btn-compact" href="mailto:aum@aumvasava.me?subject=Shopify%20Tracking%20Audit">Request audit</a>
+      <a class="brand" href="#top" aria-label="Aum Vasava home">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="22" height="22" rx="5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
+          <path d="M7.5 16.5L11 7.5H13L16.5 16.5M8.9 13.5H15.1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Aum Vasava</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#simulator">Simulator</a>
+        <a href="#proof">Proof</a>
+        <a href="#packages">Packages</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
       </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <button class="btn btn-primary btn-sm desktop-cta" type="button" data-open-audit>Request Audit</button>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="container">
-        <div class="hero-content">
-          <h1 class="hero-title">Fix broken Shopify tracking before ad spend leaks.</h1>
-          <p class="hero-lead">Fixed-price Checkout Extensibility, Web Pixels, Consent Mode v2, and duplicate tag cleanup for mid-market DTC brands and boutique paid-media agencies. Built on a duplicated staging theme, accessed via Partner Collaborator Code only, and paid 50/50 around verified QA.</p>
-          <p class="hero-deadline">Shopify retires storefront ScriptTags on March 1, 2027. Legacy checkout and storefront tracking scripts must move to Web Pixels before that date.</p>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Fix broken Shopify order attribution and theme bloat before ad spend leaks.</h1>
+          <p class="hero-subhead">Fixed-price 3-5 day engineering fixes for US and UK DTC brands with zero recurring app lock-in. Following the Aug 26, 2026 non-Plus checkout script sunset, Shopify retires storefront ScriptTags on March 1, 2027.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:aum@aumvasava.me?subject=Shopify%20Tracking%20Audit">Email aum@aumvasava.me</a>
-            <a class="btn btn-secondary" href="#proof">See proof</a>
+            <button class="btn btn-primary" type="button" data-open-audit>Request Free 5-Min Audit</button>
+            <button class="btn btn-secondary" type="button" data-copy-email>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span class="copy-label">Copy aum@aumvasava.me</span>
+            </button>
+          </div>
+          <p class="hero-meta">Remote from India with US EST and UK GMT overlap hours. Staging theme first, Collaborator Code access only.</p>
+        </div>
+
+        <aside class="pipeline-card spotlight-card" aria-label="Shopify Web Pixel tracking data pipeline">
+          <div class="pipeline-header">
+            <span class="mono pipeline-title">checkout-pixel.pipeline</span>
+            <span class="mono pipeline-status">status: verified</span>
+          </div>
+
+          <svg class="pipeline-svg" viewBox="0 0 420 264" fill="none" role="img" aria-label="Data flow from Storefront to Checkout Web Pixel, Consent Mode v2, and GA4 Realtime">
+            <g class="pipe-tracks" stroke-width="1.5" stroke-linecap="round">
+              <path id="track-1" d="M 105 64 L 105 92 L 315 92 L 315 110"/>
+              <path id="track-2" d="M 105 64 L 105 110"/>
+              <path id="track-3" d="M 105 162 L 105 190 L 315 190 L 315 204"/>
+              <path id="track-4" d="M 315 162 L 315 204"/>
+              <path id="track-center" d="M 192 38 L 228 38"/>
+            </g>
+
+            <g class="pipe-packets">
+              <circle r="3.5" class="packet packet-a">
+                <animateMotion dur="3.4s" repeatCount="indefinite" path="M 105 64 L 105 110"/>
+              </circle>
+              <circle r="3.5" class="packet packet-b">
+                <animateMotion dur="3.4s" begin="1.1s" repeatCount="indefinite" path="M 105 64 L 105 92 L 315 92 L 315 110"/>
+              </circle>
+              <circle r="3.5" class="packet packet-c">
+                <animateMotion dur="3.4s" begin="2.0s" repeatCount="indefinite" path="M 105 162 L 105 190 L 315 190 L 315 204"/>
+              </circle>
+              <circle r="3.5" class="packet packet-d">
+                <animateMotion dur="3.4s" begin="0.6s" repeatCount="indefinite" path="M 315 162 L 315 204"/>
+              </circle>
+            </g>
+
+            <g class="pipe-node">
+              <rect x="18" y="14" width="174" height="50" rx="6"/>
+              <text x="32" y="35" class="pipe-node-title">Storefront</text>
+              <text x="32" y="52" class="pipe-node-sub">theme.liquid cleaned</text>
+            </g>
+
+            <g class="pipe-node">
+              <rect x="228" y="14" width="174" height="50" rx="6"/>
+              <text x="242" y="35" class="pipe-node-title">Customer Privacy API</text>
+              <text x="242" y="52" class="pipe-node-sub">region consent gate</text>
+            </g>
+
+            <g class="pipe-node pipe-node--accent">
+              <rect x="18" y="110" width="174" height="52" rx="6"/>
+              <text x="32" y="132" class="pipe-node-title">Checkout Web Pixel</text>
+              <text x="32" y="149" class="pipe-node-sub">sandboxed event_id</text>
+            </g>
+
+            <g class="pipe-node pipe-node--accent">
+              <rect x="228" y="110" width="174" height="52" rx="6"/>
+              <text x="242" y="132" class="pipe-node-title">Consent Mode v2</text>
+              <text x="242" y="149" class="pipe-node-sub">4 signals / gcs=G111</text>
+            </g>
+
+            <g class="pipe-node">
+              <rect x="18" y="204" width="174" height="48" rx="6"/>
+              <text x="32" y="224" class="pipe-node-title">Meta CAPI / Ads</text>
+              <text x="32" y="241" class="pipe-node-sub">deduplicated hits</text>
+            </g>
+
+            <g class="pipe-node pipe-node--pass">
+              <rect x="228" y="204" width="174" height="48" rx="6"/>
+              <text x="242" y="224" class="pipe-node-title">GA4 Realtime</text>
+              <text x="242" y="241" class="pipe-node-sub">HTTP 204 / 1:1 parity</text>
+            </g>
+          </svg>
+
+          <dl class="pipeline-readout">
+            <div class="readout-item">
+              <dt>Order Parity</dt>
+              <dd class="mono tone-pass">1:1 Verified</dd>
+            </div>
+            <div class="readout-item">
+              <dt>ScriptTag Cutoff</dt>
+              <dd class="mono">Mar 1, 2027 Ready</dd>
+            </div>
+            <div class="readout-item">
+              <dt>Ownership</dt>
+              <dd class="mono">Zero App Lock-In</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="simulator" aria-labelledby="simulator-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="simulator-heading">Live Consent Mode v2 &amp; Checkout Pixel Simulator</h2>
+          <p class="section-sub">Toggle visitor consent to inspect how a sandboxed Shopify Customer Events pixel updates Google consent parameters and emits deduplicated <code>checkout_completed</code> payloads.</p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="panel spotlight-card sim-controls">
+            <div class="panel-head">
+              <h3 class="panel-title">Visitor Consent State</h3>
+              <span class="mono panel-meta">Customer Privacy API</span>
+            </div>
+
+            <div class="pill-group" role="group" aria-label="Consent preset">
+              <button class="pill-btn" type="button" data-consent="deny" aria-pressed="false">Deny All</button>
+              <button class="pill-btn" type="button" data-consent="analytics" aria-pressed="false">Analytics Only</button>
+              <button class="pill-btn" type="button" data-consent="accept" aria-pressed="true">Accept All</button>
+            </div>
+
+            <dl class="signal-grid" id="signal-grid">
+              <div class="signal-row">
+                <dt class="mono">ad_storage</dt>
+                <dd class="mono signal-val is-granted" data-signal="ad_storage">granted</dd>
+              </div>
+              <div class="signal-row">
+                <dt class="mono">analytics_storage</dt>
+                <dd class="mono signal-val is-granted" data-signal="analytics_storage">granted</dd>
+              </div>
+              <div class="signal-row">
+                <dt class="mono">ad_user_data</dt>
+                <dd class="mono signal-val is-granted" data-signal="ad_user_data">granted</dd>
+              </div>
+              <div class="signal-row">
+                <dt class="mono">ad_personalization</dt>
+                <dd class="mono signal-val is-granted" data-signal="ad_personalization">granted</dd>
+              </div>
+            </dl>
+
+            <div class="sim-action-row">
+              <button class="btn btn-primary" type="button" id="simulate-purchase">Simulate Purchase</button>
+              <span class="mono sim-hint" id="sim-count">0 test orders sent</span>
+            </div>
+          </div>
+
+          <div class="panel console-panel">
+            <div class="panel-head console-head">
+              <span class="mono panel-title">pixel-telemetry.log</span>
+              <span class="mono console-status" id="sim-mode-tag">gcs=G111</span>
+            </div>
+
+            <div class="console-params">
+              <div class="param-box">
+                <span class="param-label">gcs</span>
+                <span class="mono param-value tone-pass" id="sim-gcs">G111</span>
+              </div>
+              <div class="param-box">
+                <span class="param-label">gcd</span>
+                <span class="mono param-value" id="sim-gcd">13t3t3t3t5l1</span>
+              </div>
+              <div class="param-box">
+                <span class="param-label">collect status</span>
+                <span class="mono param-value tone-pass" id="sim-http">204 No Content</span>
+              </div>
+            </div>
+
+            <p class="console-note" id="sim-gcd-note">Verified format from Dec 22, 2026 sandbox build (<code>gcs=G111</code>, <code>gcd=13t3t3t3t5l1</code>). Restricted-state <code>gcd</code> strings below are illustrative format examples.</p>
+
+            <div class="event-log" id="event-log" role="log" aria-live="polite" aria-label="Simulated checkout pixel event log">
+              <div class="log-row log-row--muted">
+                <span class="mono log-time">ready</span>
+                <span class="mono log-body">Click Simulate Purchase to emit a checkout_completed event with deduplicated event_id.</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -50,271 +257,334 @@
 
     <section class="section" id="proof" aria-labelledby="proof-heading">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="proof-heading">Technical proof</h2>
-          <p class="section-context">Audit metrics from an anonymized US store alongside a verified Shopify Plus dev sandbox build.</p>
+        <div class="section-head section-head--row">
+          <div>
+            <h2 class="section-title" id="proof-heading">Before / After Network &amp; Telemetry Inspector</h2>
+            <p class="section-sub">Real verified numbers comparing an anonymized mid-market store audit against a clean Shopify Plus dev sandbox build.</p>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="Audit comparison view">
+            <button class="seg-btn" type="button" role="tab" id="tab-before" aria-selected="true" aria-controls="panel-before" data-proof-tab="before">Before: Bloated Store Audit</button>
+            <button class="seg-btn" type="button" role="tab" id="tab-after" aria-selected="false" aria-controls="panel-after" data-proof-tab="after">After: Verified Sandbox Build</button>
+          </div>
         </div>
 
-        <div class="proof-grid">
-          <article class="proof-panel" aria-labelledby="before-title">
-            <header class="proof-panel-head">
-              <div class="proof-head-row">
-                <h3 class="proof-panel-title" id="before-title">Before</h3>
-                <time class="proof-date" datetime="2026-12">Dec 2026</time>
-              </div>
-              <p class="proof-source">Anonymized US mid-market Shopify store audit</p>
-            </header>
-            <dl class="proof-list">
-              <div class="proof-row">
-                <dt>Network requests</dt>
-                <dd>485</dd>
-              </div>
-              <div class="proof-row">
-                <dt>Transferred</dt>
-                <dd>7.6 MB</dd>
-              </div>
-              <div class="proof-row">
-                <dt>Resources</dt>
-                <dd>22.1 MB</dd>
-              </div>
-              <div class="proof-row">
-                <dt>Finish time</dt>
-                <dd>47.86s</dd>
-              </div>
-              <div class="proof-row">
-                <dt>Console errors</dt>
-                <dd>28</dd>
-              </div>
-              <div class="proof-row">
-                <dt>Simultaneous GA4 IDs</dt>
-                <dd>
-                  <span class="stack-id">G-***MVD0TF</span>
-                  <span class="stack-id">G-***JPCEF8</span>
-                </dd>
-              </div>
-              <div class="proof-row">
-                <dt>Merchant Center tags</dt>
-                <dd>
-                  <span class="stack-id">MC-***VZ5E</span>
-                  <span class="stack-id">MC-***PTP9</span>
-                </dd>
-              </div>
-              <div class="proof-row">
-                <dt>Google Ads hits</dt>
-                <dd>Duplicate AW-***8482</dd>
-              </div>
-            </dl>
-          </article>
+        <div class="proof-panel" id="panel-before" role="tabpanel" aria-labelledby="tab-before">
+          <div class="proof-meta-bar">
+            <span class="proof-source">Anonymized US Mid-Market Shopify Store Audit</span>
+            <span class="mono proof-date">Dec 2026</span>
+          </div>
 
-          <article class="proof-panel" aria-labelledby="after-title">
-            <header class="proof-panel-head proof-panel-head--after">
-              <div class="proof-head-row">
-                <h3 class="proof-panel-title proof-panel-title--verified" id="after-title">After</h3>
-                <time class="proof-date" datetime="2026-12-22">Dec 22, 2026</time>
-              </div>
-              <p class="proof-source">Verified Shopify Plus dev sandbox build (1:1 order-to-purchase parity)</p>
-            </header>
-            <dl class="proof-list">
-              <div class="proof-row">
-                <dt>Pixel implementation</dt>
-                <dd>Sandboxed Custom Web Pixel</dd>
-              </div>
-              <div class="proof-row">
-                <dt>Consent Mode v2</dt>
-                <dd class="is-verified">4 signals active</dd>
-              </div>
-              <div class="proof-row">
-                <dt>gcs parameter</dt>
-                <dd class="is-verified">G111</dd>
-              </div>
-              <div class="proof-row">
-                <dt>gcd parameter</dt>
-                <dd>13t3t3t3t5l1</dd>
-              </div>
-              <div class="proof-row">
-                <dt>Collect HTTP status</dt>
-                <dd class="is-verified">204</dd>
-              </div>
-              <div class="proof-row">
-                <dt>Purchasers</dt>
-                <dd>2</dd>
-              </div>
-              <div class="proof-row">
-                <dt>purchase key events</dt>
-                <dd>2</dd>
-              </div>
-              <div class="proof-row">
-                <dt>begin_checkout</dt>
-                <dd>2</dd>
-              </div>
-            </dl>
-          </article>
+          <dl class="metric-grid">
+            <div class="metric-cell">
+              <dt>Total requests</dt>
+              <dd class="mono tone-error">485</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Transferred / Resources</dt>
+              <dd class="mono tone-warn">7.6 MB / 22.1 MB</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Finish time</dt>
+              <dd class="mono tone-error">47.86s</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Console errors</dt>
+              <dd class="mono tone-error">28</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Simultaneous GA4 tags</dt>
+              <dd class="mono tone-warn">2 (G-***MVD0TF, G-***JPCEF8)</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Merchant Center / Ads</dt>
+              <dd class="mono tone-warn">2 MC tags, duplicate AW-***8482</dd>
+            </div>
+          </dl>
+
+          <div class="devtools-wrap">
+            <table class="devtools-table">
+              <thead>
+                <tr>
+                  <th scope="col">Request / Finding</th>
+                  <th scope="col">Tag / ID</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Issue</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-error">
+                  <td class="mono">gtag/js?id=G-***MVD0TF</td>
+                  <td class="mono">GA4 #1</td>
+                  <td class="mono tone-warn">DUP</td>
+                  <td>Fires alongside second GA4 property</td>
+                </tr>
+                <tr class="row-error">
+                  <td class="mono">gtag/js?id=G-***JPCEF8</td>
+                  <td class="mono">GA4 #2</td>
+                  <td class="mono tone-warn">DUP</td>
+                  <td>Split session and revenue reporting</td>
+                </tr>
+                <tr class="row-error">
+                  <td class="mono">pagead/conversion/AW-***8482</td>
+                  <td class="mono">Google Ads</td>
+                  <td class="mono tone-error">DUP x2</td>
+                  <td>Double-counted conversion beacons</td>
+                </tr>
+                <tr class="row-warn">
+                  <td class="mono">gtag/js?id=MC-***VZ5E / MC-***PTP9</td>
+                  <td class="mono">Merchant Ctr</td>
+                  <td class="mono tone-warn">DUP</td>
+                  <td>Two competing Merchant Center tags</td>
+                </tr>
+                <tr class="row-error">
+                  <td class="mono">legacy/additional-scripts.js</td>
+                  <td class="mono">Checkout</td>
+                  <td class="mono tone-error">BROKEN</td>
+                  <td>Deprecated post-purchase script pattern</td>
+                </tr>
+                <tr class="row-error">
+                  <td class="mono">uninstalled-app-bundle.min.js</td>
+                  <td class="mono">Ghost script</td>
+                  <td class="mono tone-error">ERR</td>
+                  <td>Leftover script contributing to 28 console errors</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="evidence-grid">
-          <figure class="evidence-figure">
-            <div class="evidence-frame" data-state="pending">
-              <img
-                class="evidence-img"
-                src="assets/proof-before-audit.png"
-                alt="DevTools network audit of an anonymized Shopify store showing 485 requests, 7.6 MB transferred, 22.1 MB resources, 47.86s finish, and 28 console errors."
-                decoding="async"
-                width="1280"
-                height="800"
-              >
-              <div class="evidence-fallback">
-                <span class="evidence-path">assets/proof-before-audit.png</span>
-                <p class="evidence-fallback-note">Screenshot slot for the Dec 2026 DevTools audit capture (485 requests, 22.1 MB resources, 28 console errors).</p>
-              </div>
-            </div>
-            <figcaption class="evidence-caption">Before capture (Dec 2026): 485 requests, 7.6 MB transferred, 22.1 MB resources, 47.86s finish.</figcaption>
-          </figure>
+        <div class="proof-panel" id="panel-after" role="tabpanel" aria-labelledby="tab-after" hidden>
+          <div class="proof-meta-bar proof-meta-bar--after">
+            <span class="proof-source">Shopify Plus Dev Sandbox (<code>pixel-sandbox-2026</code>)</span>
+            <span class="mono proof-date">Dec 22, 2026</span>
+          </div>
 
-          <figure class="evidence-figure">
-            <div class="evidence-frame" data-state="pending">
-              <img
-                class="evidence-img"
-                src="assets/proof-ga4-realtime.png"
-                alt="GA4 Realtime verification on the Shopify Plus dev sandbox showing Purchasers 2, purchase key events 2, and begin_checkout 2."
-                decoding="async"
-                width="1280"
-                height="800"
-              >
-              <div class="evidence-fallback">
-                <span class="evidence-path">assets/proof-ga4-realtime.png</span>
-                <p class="evidence-fallback-note">Screenshot slot for the Dec 22, 2026 GA4 Realtime capture (Purchasers: 2, purchase key events: 2, begin_checkout: 2).</p>
-              </div>
+          <dl class="metric-grid">
+            <div class="metric-cell">
+              <dt>Duplicate tags</dt>
+              <dd class="mono tone-pass">0</dd>
             </div>
-            <figcaption class="evidence-caption">After capture (Dec 22, 2026): 1:1 order-to-purchase parity in GA4 Realtime.</figcaption>
-          </figure>
+            <div class="metric-cell">
+              <dt>Failed ghost scripts</dt>
+              <dd class="mono tone-pass">0</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Consent parameter (gcs)</dt>
+              <dd class="mono tone-pass">G111</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>GA4 Realtime purchasers</dt>
+              <dd class="mono tone-pass">2 (1:1 parity)</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>purchase key events</dt>
+              <dd class="mono tone-pass">2</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>begin_checkout events</dt>
+              <dd class="mono tone-pass">2</dd>
+            </div>
+          </dl>
+
+          <div class="devtools-wrap">
+            <table class="devtools-table">
+              <thead>
+                <tr>
+                  <th scope="col">Request / Configuration</th>
+                  <th scope="col">Scope</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Verified State</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-pass">
+                  <td class="mono">Custom Web Pixel sandbox</td>
+                  <td class="mono">Customer Events</td>
+                  <td class="mono tone-pass">ACTIVE</td>
+                  <td>Permission: Not required; Data sale: does not qualify</td>
+                </tr>
+                <tr class="row-pass">
+                  <td class="mono">gtag/js</td>
+                  <td class="mono">Google Tag</td>
+                  <td class="mono tone-pass">200</td>
+                  <td>Single property loader, zero hardcoded duplicates</td>
+                </tr>
+                <tr class="row-pass">
+                  <td class="mono">collect?v=2&amp;gcs=G111</td>
+                  <td class="mono">GA4 Collect</td>
+                  <td class="mono tone-pass">204</td>
+                  <td>gcd=13t3t3t3t5l1, all 4 consent signals active</td>
+                </tr>
+                <tr class="row-pass">
+                  <td class="mono">event_id deduplication</td>
+                  <td class="mono">Checkout funnel</td>
+                  <td class="mono tone-pass">ON</td>
+                  <td>Shared ID prevents duplicate client/server hits</td>
+                </tr>
+                <tr class="row-pass">
+                  <td class="mono">GA4 Realtime verification</td>
+                  <td class="mono">Bogus Gateway</td>
+                  <td class="mono tone-pass">1:1</td>
+                  <td>Purchasers: 2, purchase: 2, begin_checkout: 2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section" id="packages" aria-labelledby="packages-heading">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="packages-heading">Fixed-price packages</h2>
+        <div class="section-head">
+          <div class="pkg-title-row">
+            <h2 class="section-title" id="packages-heading">Fixed-Price Packages</h2>
+            <span class="mono mode-indicator" id="mode-indicator" hidden>Agency White-Label Mode</span>
+          </div>
+          <p class="section-sub" id="packages-sub">Scoped upfront by store complexity and ad channel count. Pay once, own 100% of the code.</p>
         </div>
 
         <div class="packages-grid">
-          <article class="package-card">
-            <h3 class="package-title">Checkout Extensibility, Web Pixels &amp; Consent Mode v2</h3>
-            <dl class="package-terms">
-              <div class="term-row">
-                <dt>Direct brand</dt>
-                <dd class="price-primary">$950–$1,800</dd>
-              </div>
-              <div class="term-row">
-                <dt>Agency wholesale</dt>
-                <dd>$650</dd>
-              </div>
-              <div class="term-row">
-                <dt>Turnaround</dt>
-                <dd>4–5 business days</dd>
-              </div>
-            </dl>
-            <ul class="deliverables">
-              <li>Duplicate the live theme and export a GTM backup before changes.</li>
-              <li>Remove duplicate hardcoded <code>gtag.js</code>, old GTM snippets, and conflicting banners.</li>
-              <li>Deploy a sandboxed Custom Web Pixel covering <code>checkout_completed</code> and funnel events.</li>
-              <li>Wire Shopify Customer Privacy API to 4 Consent Mode v2 signals.</li>
-              <li>Configure shared <code>event_id</code> for Meta CAPI and sGTM deduplication.</li>
-              <li>Run test-order QA and deliver a 1-page verification sheet plus Loom walkthrough.</li>
+          <article class="package-card package-card--flagship spotlight-card">
+            <div class="pkg-head">
+              <span class="mono pkg-tier">Flagship</span>
+              <h3 class="pkg-name">Checkout Extensibility, Web Pixels &amp; Consent Mode v2</h3>
+            </div>
+
+            <div class="pkg-pricing">
+              <div class="mono pkg-price" id="pkg1-price">$950-$1,800</div>
+              <div class="pkg-terms" id="pkg1-terms">Fixed price scoped by channel count | 4-5 business days</div>
+            </div>
+
+            <ul class="pkg-list">
+              <li>Shopify Customer Events custom pixel build (<code>checkout_completed</code> + funnel)</li>
+              <li>Consent Mode v2 wired directly to Shopify Customer Privacy API</li>
+              <li>GA4, Google Ads, and Meta event deduplication via shared <code>event_id</code></li>
+              <li>End-to-end Bogus Gateway purchase verification and written handover</li>
+              <li class="agency-only" hidden>White-label handover pack and Loom walkthrough for your client</li>
             </ul>
-            <div class="package-action">
-              <a class="btn btn-primary" href="mailto:aum@aumvasava.me?subject=Checkout%20Extensibility%20%26%20Consent%20Mode%20v2">Request this package</a>
+
+            <div class="pkg-footer">
+              <button class="btn btn-primary btn-block" type="button" data-open-audit data-package="Checkout & Consent Mode v2">Request This Package</button>
             </div>
           </article>
 
-          <article class="package-card">
-            <h3 class="package-title">Duplicate Tag, Ghost Script &amp; Mobile Speed Cleanup</h3>
-            <dl class="package-terms">
-              <div class="term-row">
-                <dt>Direct brand</dt>
-                <dd class="price-primary">$750–$1,200</dd>
-              </div>
-              <div class="term-row">
-                <dt>Agency wholesale</dt>
-                <dd>$550</dd>
-              </div>
-              <div class="term-row">
-                <dt>Turnaround</dt>
-                <dd>3–5 business days</dd>
-              </div>
-              <div class="term-row">
-                <dt>Access</dt>
-                <dd>Themes only</dd>
-              </div>
-            </dl>
-            <ul class="deliverables">
-              <li>Run a DevTools Network and Coverage audit on a staging copy.</li>
-              <li>Remove leftover scripts from uninstalled Shopify apps.</li>
-              <li>Strip duplicate snippets from <code>theme.liquid</code> and snippet files.</li>
-              <li>Fix above-the-fold hero lazy loading and basic layout shift.</li>
-              <li>Deliver a before and after verification report.</li>
+          <article class="package-card spotlight-card">
+            <div class="pkg-head">
+              <span class="mono pkg-tier">Cleanup</span>
+              <h3 class="pkg-name">Duplicate Tag, Ghost Script &amp; Mobile Speed Cleanup</h3>
+            </div>
+
+            <div class="pkg-pricing">
+              <div class="mono pkg-price" id="pkg2-price">$750-$1,200</div>
+              <div class="pkg-terms" id="pkg2-terms">Fixed price | 3-5 business days</div>
+            </div>
+
+            <ul class="pkg-list">
+              <li>Themes-only collaborator access with zero customer PII exposure</li>
+              <li>Duplicate GA4, Google Ads, and Meta tag removal across theme snippets</li>
+              <li>Uninstalled app ghost script purge from <code>theme.liquid</code> and assets</li>
+              <li>Mobile CWV triage targeting LCP &lt;= 2.5s, INP &lt;= 200ms, CLS &lt;= 0.1</li>
+              <li>Built and verified on a duplicated staging theme before publishing</li>
+              <li class="agency-only" hidden>White-label staging cleanup summary ready to forward to clients</li>
             </ul>
-            <div class="package-action">
-              <a class="btn btn-secondary" href="mailto:aum@aumvasava.me?subject=Duplicate%20Tag%20%26%20Speed%20Cleanup">Request cleanup</a>
+
+            <div class="pkg-footer">
+              <button class="btn btn-secondary btn-block" type="button" data-open-audit data-package="Tag & Speed Cleanup">Request Cleanup Audit</button>
             </div>
           </article>
+        </div>
+
+        <div class="mode-switch-bar">
+          <button class="text-link-btn" type="button" id="mode-toggle-btn">Running a paid-media agency? View white-label partner rates</button>
         </div>
       </div>
     </section>
 
     <section class="section" id="process" aria-labelledby="process-heading">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="process-heading">How it works</h2>
+        <div class="section-head">
+          <h2 class="section-title" id="process-heading">Safe Rollout Process</h2>
+          <p class="section-sub">Every engagement runs on a duplicated staging copy with clear checkpoints before anything touches your live store.</p>
         </div>
 
-        <div class="process-grid">
-          <article class="process-step">
-            <h3 class="process-title">Audit</h3>
-            <p class="process-text">60s Loom teardown showing duplicate tags, failing requests, and consent gaps.</p>
-          </article>
-          <article class="process-step">
-            <h3 class="process-title">Access</h3>
-            <p class="process-text">Partner Collaborator Code only. Zero passwords and scoped store permissions.</p>
-          </article>
-          <article class="process-step">
-            <h3 class="process-title">Build</h3>
-            <p class="process-text">All work runs on a duplicated staging theme copy and an isolated Web Pixel.</p>
-          </article>
-          <article class="process-step">
-            <h3 class="process-title">Verify</h3>
-            <p class="process-text">1-page <code>gcs=G111</code> and GA4 Realtime proof delivered before publishing live.</p>
-          </article>
+        <ol class="process-grid">
+          <li class="process-step spotlight-card">
+            <span class="mono step-num">01</span>
+            <h3 class="step-title">Free 5-Min Audit</h3>
+            <p class="step-desc">DevTools network capture and Loom breakdown showing duplicates, errors, and consent gaps.</p>
+          </li>
+          <li class="process-step spotlight-card">
+            <span class="mono step-num">02</span>
+            <h3 class="step-title">Scoped Access</h3>
+            <p class="step-desc">Shopify Collaborator request with minimum permissions, staging theme clone, and zero customer PII.</p>
+          </li>
+          <li class="process-step spotlight-card">
+            <span class="mono step-num">03</span>
+            <h3 class="step-title">Staging Build</h3>
+            <p class="step-desc">Clean Web Pixel and theme code with zero recurring app subscriptions or vendor lock-in.</p>
+          </li>
+          <li class="process-step spotlight-card">
+            <span class="mono step-num">04</span>
+            <h3 class="step-title">Live Proof Handover</h3>
+            <p class="step-desc">GA4 Realtime and Network verification sheet paired with a written rollback document.</p>
+          </li>
+        </ol>
+
+        <div class="trust-strip" aria-label="Operating guarantees">
+          <span class="trust-item">Zero App Lock-In</span>
+          <span class="trust-item">Staging Theme First</span>
+          <span class="trust-item">US EST &amp; UK GMT Overlap Hours</span>
         </div>
       </div>
     </section>
 
     <section class="section" id="faq" aria-labelledby="faq-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="faq-heading">FAQ</h2>
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <h2 class="section-title" id="faq-heading">Candid Technical FAQ</h2>
+          <p class="section-sub">Direct answers to what founders and media buyers ask before sharing collaborator access.</p>
         </div>
 
         <div class="faq-list">
           <details class="faq-item">
-            <summary class="faq-question">Is my live store at risk during the build?</summary>
-            <p class="faq-answer">No. I duplicate your live theme, export a GTM backup, and build inside that staging copy plus an isolated Custom Web Pixel. Your live storefront stays untouched until you approve the verified test-order results.</p>
+            <summary class="faq-q">Will GA4 ever match Shopify orders 100%?</summary>
+            <p class="faq-a">No. Visitors who decline cookies and browsers running ad blockers always create a small gap between backend Shopify orders and client-side GA4 reporting. That is why Consent Mode v2 modeling paired with shared <code>event_id</code> deduplication matters.</p>
           </details>
-
           <details class="faq-item">
-            <summary class="faq-question">How does agency white-label pricing compare to referrals?</summary>
-            <p class="faq-answer">Boutique paid-media agencies get fixed wholesale rates ($650 for Checkout Extensibility, Web Pixels, and Consent Mode v2; $550 for duplicate tag and speed cleanup) to deliver under their own brand. If you prefer to introduce a client directly, I pay a 15% referral fee on closed direct engagements.</p>
+            <summary class="faq-q">Do I need Shopify Plus for Web Pixels?</summary>
+            <p class="faq-a">No. Shopify Customer Events custom pixels work across Basic, Grow, Advanced, and Plus plans. You get sandboxed checkout and purchase tracking without paying for Plus.</p>
           </details>
-
           <details class="faq-item">
-            <summary class="faq-question">How does Partner Collaborator Code access stay secure?</summary>
-            <p class="faq-answer">You send your 4-digit Shopify Partner Collaborator Code instead of sharing a password. I request only the permissions the scope requires (Themes only for the cleanup package). You can revoke access in Shopify admin at any time.</p>
+            <summary class="faq-q">Will this break my live theme or apps?</summary>
+            <p class="faq-a">All theme edits happen inside a duplicated staging copy with a backup rollback point. Nothing publishes to your live storefront until you approve the verified test-order checks.</p>
           </details>
-
           <details class="faq-item">
-            <summary class="faq-question">How do the 50/50 payment terms work?</summary>
-            <p class="faq-answer">The first 50% reserves your slot and starts the staging build. The final 50% is due after verified QA proof (<code>gcs=G111</code>, <code>204</code> collect status, and GA4 Realtime test-order parity) is delivered. Payments run through PayPal Business with milestone protection.</p>
+            <summary class="faq-q">Who owns the pixel code and GA4/GTM setup?</summary>
+            <p class="faq-a">You own 100% of the code, pixel configuration, and GTM container. There is no proprietary app, no middleware proxy, and zero ongoing subscription to me.</p>
           </details>
+          <details class="faq-item">
+            <summary class="faq-q">What determines the exact price in the range?</summary>
+            <p class="faq-a">Number of active ad destinations (GA4, Google Ads, Meta, TikTok), CMP/consent complexity, and leftover theme script volume. I lock the exact fixed quote in writing before starting.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing-section" aria-labelledby="closing-heading">
+      <div class="container">
+        <div class="closing-card spotlight-card">
+          <div class="closing-copy">
+            <h2 class="closing-title" id="closing-heading">Get a 5-minute Loom audit of your storefront tags.</h2>
+            <p class="closing-sub">Send your store URL and primary ad channel. No sales deck, just what fires, what duplicates, and what to remove.</p>
+          </div>
+          <div class="closing-actions">
+            <button class="btn btn-primary" type="button" data-open-audit>Request Free 5-Min Audit</button>
+            <button class="btn btn-secondary" type="button" data-copy-email>
+              <span class="copy-label">Copy Email</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -322,40 +592,89 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="footer-name">Aum Vasava</span>
+      <span class="footer-brand">Aum Vasava</span>
       <div class="footer-links">
-        <a href="mailto:aum@aumvasava.me">aum@aumvasava.me</a>
-        <a href="https://github.com/31Aum" rel="noopener">https://github.com/31Aum</a>
+        <a class="mono" href="mailto:aum@aumvasava.me">aum@aumvasava.me</a>
+        <a class="mono" href="https://github.com/31Aum" rel="noopener">GitHub</a>
+        <button class="text-link-btn mono" type="button" data-copy-email>
+          <span class="copy-label">Copy Email</span>
+        </button>
       </div>
     </div>
   </footer>
 
-  <script>
-    document.querySelectorAll('.evidence-frame').forEach(function (frame) {
-      var img = frame.querySelector('.evidence-img');
-      if (!img) return;
+  <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <a href="#simulator">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 17l6-6-6-6M12 19h8"/>
+      </svg>
+      <span>Simulator</span>
+    </a>
+    <a href="#proof">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 3v18h18M7 14l4-4 4 4 5-6"/>
+      </svg>
+      <span>Proof</span>
+    </a>
+    <a href="#packages">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <path d="M3 10h18"/>
+      </svg>
+      <span>Packages</span>
+    </a>
+    <button type="button" class="mobile-audit-btn" data-open-audit>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      <span>Audit</span>
+    </button>
+  </nav>
 
-      function markLoaded() {
-        frame.setAttribute('data-state', 'loaded');
-        img.hidden = false;
-      }
+  <dialog class="audit-dialog" id="audit-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-sheet">
+      <div class="dialog-head">
+        <div>
+          <h2 class="dialog-title" id="dialog-title">Request Free 5-Min Audit</h2>
+          <p class="dialog-sub">Pre-fills a direct message to <span class="mono">aum@aumvasava.me</span>.</p>
+        </div>
+        <button class="icon-btn" type="button" id="dialog-close" aria-label="Close audit dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
 
-      function markMissing() {
-        frame.setAttribute('data-state', 'missing');
-        img.hidden = true;
-      }
+      <form class="dialog-form" id="audit-form">
+        <div class="field">
+          <label for="audit-url">Store URL</label>
+          <input type="text" id="audit-url" name="url" placeholder="yourbrand.com" autocomplete="url" inputmode="url">
+        </div>
 
-      if (img.complete) {
-        if (img.naturalWidth > 0) {
-          markLoaded();
-        } else {
-          markMissing();
-        }
-      } else {
-        img.addEventListener('load', markLoaded);
-        img.addEventListener('error', markMissing);
-      }
-    });
-  </script>
+        <div class="field">
+          <label for="audit-package">Package</label>
+          <select id="audit-package" name="package">
+            <option value="Checkout & Consent Mode v2">Checkout &amp; Consent Mode v2</option>
+            <option value="Tag & Speed Cleanup">Tag &amp; Speed Cleanup</option>
+            <option value="Not sure - audit first" selected>Not sure - audit first</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="audit-note">Optional note</label>
+          <textarea id="audit-note" name="note" rows="3" placeholder="Ad channels, GA4 mismatch, CMP app, or agency timeline"></textarea>
+        </div>
+
+        <div class="dialog-actions">
+          <a class="btn btn-primary btn-block" id="mailto-submit" href="mailto:aum@aumvasava.me?subject=Shopify%20Tracking%20Audit%20Request">Open in Email App</a>
+          <button class="btn btn-secondary btn-block" type="button" id="copy-email-draft">Copy Ready-to-Send Email</button>
+        </div>
+        <p class="dialog-feedback mono" id="dialog-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
