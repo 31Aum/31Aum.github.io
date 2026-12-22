@@ -1149,6 +1149,23 @@ html.js .reveal.is-visible {
   border-color: var(--color-accent);
 }
 
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.field-error {
+  display: block;
+  min-height: 1.2em;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-error);
+}
+
+.field-error:empty {
+  display: none;
+}
+
 .field textarea {
   resize: vertical;
   min-height: 108px;

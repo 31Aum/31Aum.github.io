@@ -78,17 +78,87 @@ document.querySelectorAll('[data-select-package]').forEach(function(link){
   });
 });
 
-/* Direct Web3Forms submission */
-var form=$('contact-form'),subBtn=$('contact-submit'),status=$('form-status');
+/* Strict validation helpers */
+var EMAIL_RE=/^[^\s@]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,24}$/i;
+var LABEL_RE=/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+var TLD_RE=/^[a-z]{2,24}$/i;
+var IPV4_RE=/^\d{1,3}(?:\.\d{1,3}){3}$/;
+
+function validateStoreUrl(raw){
+  var v=(raw||'').trim();
+  if(!v||v.length>180||/\s/.test(v))return null;
+  var hasScheme=/^https?:\/\//i.test(v);
+  if(!hasScheme&&/:/.test(v))return null;
+  var u;
+  try{u=new URL(hasScheme?v:'https://'+v);}catch(e){return null;}
+  if(u.protocol!=='http:'&&u.protocol!=='https:')return null;
+  if(u.username||u.password)return null;
+  var h=u.hostname.toLowerCase();
+  if(!h||h.length>253||h==='localhost'||h.indexOf('[')!==-1||h.indexOf(':')!==-1||IPV4_RE.test(h))return null;
+  var parts=h.split('.');
+  if(parts.length<2)return null;
+  for(var i=0;i<parts.length;i++){
+    if(!LABEL_RE.test(parts[i]))return null;
+  }
+  if(!TLD_RE.test(parts[parts.length-1]))return null;
+  return u.href;
+}
+
+function validateEmail(raw){
+  var v=(raw||'').trim();
+  return(v.length>0&&v.length<=120&&EMAIL_RE.test(v))?v:null;
+}
+
+/* Direct Web3Forms submission with validation & 15s cooldown */
+var form=$('contact-form'),emailEl=$('contact-email'),urlEl=$('contact-url'),msgEl=$('contact-message');
+var emailErr=$('email-error'),urlErr=$('url-error'),subBtn=$('contact-submit'),status=$('form-status');
+var cooldownEnd=0,cooldownTimer;
+
+function setFieldErr(el,errEl,msg){
+  if(!el||!errEl)return;
+  if(msg){el.setAttribute('aria-invalid','true');errEl.textContent=msg;}
+  else{el.removeAttribute('aria-invalid');errEl.textContent='';}
+}
+
+function startCooldown(){
+  cooldownEnd=Date.now()+15000;
+  clearInterval(cooldownTimer);
+  subBtn.disabled=true;
+  subBtn.textContent='Sent (wait 15s)';
+  cooldownTimer=setInterval(function(){
+    var left=Math.ceil((cooldownEnd-Date.now())/1000);
+    if(left<=0){
+      clearInterval(cooldownTimer);
+      subBtn.disabled=false;
+      subBtn.textContent='Send message';
+    }else{
+      subBtn.textContent='Sent (wait '+left+'s)';
+    }
+  },1000);
+}
+
+if(emailEl)emailEl.addEventListener('input',function(){if(emailEl.hasAttribute('aria-invalid'))setFieldErr(emailEl,emailErr,'');});
+if(urlEl)urlEl.addEventListener('input',function(){if(urlEl.hasAttribute('aria-invalid'))setFieldErr(urlEl,urlErr,'');});
+
 if(form&&subBtn&&status){
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
-    var origText=subBtn.textContent;
+    if(Date.now()<cooldownEnd)return;
+    var okEmail=validateEmail(emailEl&&emailEl.value);
+    var okUrl=validateStoreUrl(urlEl&&urlEl.value);
+    setFieldErr(emailEl,emailErr,okEmail?'':'Enter a valid email address.');
+    setFieldErr(urlEl,urlErr,okUrl?'':'Enter a valid store domain, like yourbrand.com.');
+    if(!okEmail){if(emailEl)emailEl.focus();return;}
+    if(!okUrl){if(urlEl)urlEl.focus();return;}
+    var origText='Send message';
     subBtn.disabled=true;
     subBtn.textContent='Sending...';
     status.className='form-status';
     status.textContent='';
     var fd=new FormData(form);
+    fd.set('email',okEmail);
+    fd.set('store_url',okUrl);
+    if(msgEl)fd.set('message',msgEl.value.trim().slice(0,1500));
     if(isAgency)fd.set('inquiry_type','White-label agency partner');
     var payload={};
     fd.forEach(function(v,k){payload[k]=v;});
@@ -97,20 +167,24 @@ if(form&&subBtn&&status){
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(payload)
     }).then(function(res){
-      return res.json().catch(function(){return{};}).then(function(data){return{ok:res.ok&&data.success===true,msg:data.message};});
+      return res.json().catch(function(){return{};}).then(function(data){return{ok:res.ok&&data.success===true};});
     }).then(function(out){
       if(out.ok){
         status.className='form-status is-success';
         status.textContent='Message sent. I will inspect your store and reply to your email.';
         form.reset();
+        setFieldErr(emailEl,emailErr,'');
+        setFieldErr(urlEl,urlErr,'');
+        startCooldown();
       }else{
         status.className='form-status is-error';
         status.textContent='Could not send right now. Please email aum@aumvasava.me directly.';
+        subBtn.disabled=false;
+        subBtn.textContent=origText;
       }
     }).catch(function(){
       status.className='form-status is-error';
       status.textContent='Network error. Please email aum@aumvasava.me directly.';
-    }).then(function(){
       subBtn.disabled=false;
       subBtn.textContent=origText;
     });

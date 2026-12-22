@@ -11,6 +11,7 @@
   <meta property="og:title" content="Aum Vasava: Shopify Attribution &amp; Performance Engineering">
   <meta property="og:description" content="Stop feeding Meta and Google Ads broken Shopify order data.">
   <meta name="theme-color" content="#0B0C0E">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563EB'/%3E%3Cpath d='M9 22L14 10h2.5L21.5 22h-2.4l-1.1-3h-5.4l-1.1 3H9zm4.3-5h3.9l-1.95-5.3L13.3 17z' fill='%23FFFFFF'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -421,19 +422,21 @@
           </div>
         </div>
 
-        <form class="contact-panel" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <form class="contact-panel" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <input type="hidden" name="access_key" value="a11dfabb-ba0f-427e-aa24-704d86f32391">
           <input type="hidden" name="subject" value="New store inquiry from aumvasava.me">
           <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
 
           <div class="field">
             <label for="contact-email">Your email</label>
-            <input type="email" id="contact-email" name="email" placeholder="founder@yourbrand.com" autocomplete="email" required>
+            <input type="email" id="contact-email" name="email" placeholder="founder@yourbrand.com" autocomplete="email" maxlength="120" required aria-describedby="email-error">
+            <span class="field-error" id="email-error" role="alert"></span>
           </div>
 
           <div class="field">
             <label for="contact-url">Store URL</label>
-            <input type="text" id="contact-url" name="store_url" placeholder="yourbrand.com" autocomplete="url" inputmode="url" required>
+            <input type="text" id="contact-url" name="store_url" placeholder="yourbrand.com" autocomplete="url" inputmode="url" maxlength="180" required aria-describedby="url-error">
+            <span class="field-error" id="url-error" role="alert"></span>
           </div>
 
           <div class="field">
@@ -453,7 +456,7 @@
 
           <div class="field">
             <label for="contact-message">Message</label>
-            <textarea id="contact-message" name="message" rows="4" placeholder="Ad channels, GA4 mismatch, or store context (optional)"></textarea>
+            <textarea id="contact-message" name="message" rows="4" maxlength="1500" placeholder="Ad channels, GA4 mismatch, or store context (optional)"></textarea>
           </div>
 
           <button class="btn btn-primary btn-full" type="submit" id="contact-submit">Send message</button>
