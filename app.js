@@ -46,28 +46,22 @@ if('IntersectionObserver'in window&&reveals.length){
   reveals.forEach(function(el){io.observe(el);});
 }else{reveals.forEach(function(el){el.classList.add('is-visible');});}
 
-/* Agency wholesale mode (?mode=agency) */
-var isAgency=false,mTag=$('mode-tag'),p1=$('pkg1-price'),p2=$('pkg2-price'),pb=$('bundle-price'),mBtn=$('mode-toggle');
-function setQuote(el,text,agency){
+/* URL-only agency wholesale mode (?mode=agency) */
+var isAgency=false,mBanner=$('mode-banner'),p1=$('pkg1-price'),p2=$('pkg2-price'),pb=$('bundle-price');
+function setQuote(el,text){
   if(!el)return;
   el.textContent=text;
-  el.classList.toggle('is-agency',agency);
+  el.classList.add('is-agency');
 }
-function setAgency(on,sync){
-  isAgency=on;
-  if(mTag)mTag.hidden=!on;
-  setQuote(p1,on?'$650 flat wholesale | White-label handover':'Fixed quote after store review',on);
-  setQuote(p2,on?'$550 flat wholesale | White-label staging cleanup':'Fixed quote after store review',on);
-  setQuote(pb,on?'$1,050 flat wholesale | White-label full sprint':'Bundled below standalone rates | Scope confirmed after review',on);
-  if(mBtn)mBtn.textContent=on?'Viewing white-label partner rates. Switch to direct view':'Paid-media agency? View white-label partner rates';
-  if(sync&&history.replaceState){
-    var u=new URL(location.href);
-    on?u.searchParams.set('mode','agency'):u.searchParams.delete('mode');
-    history.replaceState({},'',u.pathname+u.search+u.hash);
+try{
+  if(new URLSearchParams(location.search).get('mode')==='agency'){
+    isAgency=true;
+    if(mBanner)mBanner.hidden=false;
+    setQuote(p1,'$650 flat wholesale | White-label handover');
+    setQuote(p2,'$550 flat wholesale | White-label staging cleanup');
+    setQuote(pb,'$1,050 flat wholesale | White-label full sprint');
   }
-}
-try{if(new URLSearchParams(location.search).get('mode')==='agency')setAgency(true,false);}catch(e){}
-if(mBtn)mBtn.addEventListener('click',function(){setAgency(!isAgency,true);});
+}catch(e){}
 
 /* Service CTAs pre-select #contact-package */
 var pkgSelect=$('contact-package');
