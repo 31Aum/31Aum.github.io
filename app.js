@@ -1,13 +1,17 @@
 (function(){'use strict';
 var E='aum@aumvasava.me',R=document.documentElement,M=document.querySelector('meta[name="theme-color"]');
 var $=function(id){return document.getElementById(id);};
-var themeBtn=$('theme-toggle');
-if(themeBtn)themeBtn.addEventListener('click',function(){
+
+/* Theme toggle */
+var tBtn=$('theme-toggle');
+if(tBtn)tBtn.addEventListener('click',function(){
   var next=R.getAttribute('data-theme')==='light'?'dark':'light';
   R.setAttribute('data-theme',next);
   if(M)M.setAttribute('content',next==='light'?'#FAF9F7':'#0B0C0E');
   try{localStorage.setItem('theme',next);}catch(e){}
 });
+
+/* Clipboard helper */
 function legacyCopy(t){
   return new Promise(function(res,rej){
     var a=document.createElement('textarea');
@@ -32,6 +36,8 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
     }).catch(function(){});
   });
 });
+
+/* Scroll reveal */
 var reveals=document.querySelectorAll('.reveal');
 if('IntersectionObserver'in window&&reveals.length){
   var io=new IntersectionObserver(function(es){
@@ -39,25 +45,8 @@ if('IntersectionObserver'in window&&reveals.length){
   },{threshold:0.06});
   reveals.forEach(function(el){io.observe(el);});
 }else{reveals.forEach(function(el){el.classList.add('is-visible');});}
-var tabs=document.querySelectorAll('[data-proof-tab]'),ind=$('seg-indicator'),bp=$('ledger-before'),ap=$('ledger-after'),sl=$('proof-source-line');
-function activeTab(){return document.querySelector('[data-proof-tab][aria-selected="true"]');}
-function moveInd(tab){
-  if(!ind||!tab||window.innerWidth<768)return;
-  ind.style.width=tab.offsetWidth+'px';
-  ind.style.transform='translateX('+(tab.offsetLeft-4)+'px)';
-}
-tabs.forEach(function(tab){
-  tab.addEventListener('click',function(){
-    var k=tab.getAttribute('data-proof-tab');
-    tabs.forEach(function(t){t.setAttribute('aria-selected',t===tab?'true':'false');});
-    moveInd(tab);
-    if(bp&&ap){bp.hidden=k!=='before';ap.hidden=k!=='after';}
-    if(sl)sl.textContent=k==='after'?'Shopify Plus dev sandbox pixel-sandbox-2026, Dec 22, 2026.':'Anonymized US mid-market Shopify store audit, Dec 2026.';
-  });
-});
-moveInd(activeTab());
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){moveInd(activeTab());});
-window.addEventListener('resize',function(){moveInd(activeTab());});
+
+/* Agency wholesale mode (?mode=agency) */
 var isAgency=false,mTag=$('mode-tag'),p1=$('pkg1-price'),p2=$('pkg2-price'),pb=$('bundle-price'),mBtn=$('mode-toggle');
 function setQuote(el,text,agency){
   if(!el)return;
@@ -67,9 +56,9 @@ function setQuote(el,text,agency){
 function setAgency(on,sync){
   isAgency=on;
   if(mTag)mTag.hidden=!on;
-  setQuote(p1,on?'$650 flat wholesale | White-label handover':'Fixed scope & timeline confirmed after audit',on);
-  setQuote(p2,on?'$550 flat wholesale | White-label staging cleanup':'Fixed scope & timeline confirmed after audit',on);
-  setQuote(pb,on?'$1,050 flat wholesale | White-label full sprint':'Bundled below standalone rates | Timeline confirmed after audit',on);
+  setQuote(p1,on?'$650 flat wholesale | White-label handover':'Fixed quote after store review',on);
+  setQuote(p2,on?'$550 flat wholesale | White-label staging cleanup':'Fixed quote after store review',on);
+  setQuote(pb,on?'$1,050 flat wholesale | White-label full sprint':'Bundled below standalone rates | Scope confirmed after review',on);
   if(mBtn)mBtn.textContent=on?'Viewing white-label partner rates. Switch to direct view':'Paid-media agency? View white-label partner rates';
   if(sync&&history.replaceState){
     var u=new URL(location.href);
@@ -79,46 +68,52 @@ function setAgency(on,sync){
 }
 try{if(new URLSearchParams(location.search).get('mode')==='agency')setAgency(true,false);}catch(e){}
 if(mBtn)mBtn.addEventListener('click',function(){setAgency(!isAgency,true);});
-var dlg=$('audit-dialog'),cBtn=$('dialog-close'),urlEl=$('audit-url'),pkgEl=$('audit-package'),noteEl=$('audit-note'),mLink=$('mailto-submit'),dBtn=$('copy-draft'),st=$('dialog-status');
-function getDraft(){
-  var s=(urlEl&&urlEl.value.trim())||'[your store URL]';
-  var p=(pkgEl&&pkgEl.value)||'Not sure - 5-min audit first';
-  var n=(noteEl&&noteEl.value.trim())||'';
-  var sub=(isAgency?'[Agency] ':'')+'Shopify Tracking Audit: '+p;
-  var ls=['Hi Aum,','','Store URL: '+s,'Package: '+p];
-  if(isAgency)ls.push('Type: White-label agency partner');
-  if(n)ls.push('','Notes: '+n);
-  return{s:sub,b:ls.join('\n')};
-}
-function syncMail(){
-  if(!mLink)return;
-  var d=getDraft(),h='mailto:'+E+'?subject='+encodeURIComponent(d.s)+'&body='+encodeURIComponent(d.b);
-  if(h.length>1800)h='mailto:'+E+'?subject='+encodeURIComponent(d.s);
-  mLink.setAttribute('href',h);
-}
-[urlEl,pkgEl,noteEl].forEach(function(el){if(el){el.addEventListener('input',syncMail);el.addEventListener('change',syncMail);}});
-document.querySelectorAll('[data-open-audit]').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var pkg=btn.getAttribute('data-package');
-    if(pkg&&pkgEl)pkgEl.value=pkg;
-    if(st)st.textContent='';
-    syncMail();
-    if(dlg&&typeof dlg.showModal==='function')dlg.showModal();
-    else if(mLink)location.href=mLink.getAttribute('href');
+
+/* Service CTAs pre-select #contact-package */
+var pkgSelect=$('contact-package');
+document.querySelectorAll('[data-select-package]').forEach(function(link){
+  link.addEventListener('click',function(){
+    var v=link.getAttribute('data-select-package');
+    if(v&&pkgSelect)pkgSelect.value=v;
   });
 });
-if(cBtn&&dlg)cBtn.addEventListener('click',function(){dlg.close();});
-if(dlg)dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
-if(dBtn){
-  var dLbl=dBtn.querySelector('.copy-label')||dBtn,dOrig=dLbl.textContent,dTm;
-  dBtn.addEventListener('click',function(){
-    var d=getDraft();
-    copyText('To: '+E+'\nSubject: '+d.s+'\n\n'+d.b).then(function(){
-      dBtn.setAttribute('data-copied','true');dLbl.textContent='Email draft copied';
-      if(st)st.textContent='';
-      clearTimeout(dTm);dTm=setTimeout(function(){dBtn.removeAttribute('data-copied');dLbl.textContent=dOrig;},2000);
-    }).catch(function(){if(st)st.textContent='Copy blocked. Use Open in email app.';});
+
+/* Direct Web3Forms submission */
+var form=$('contact-form'),subBtn=$('contact-submit'),status=$('form-status');
+if(form&&subBtn&&status){
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var origText=subBtn.textContent;
+    subBtn.disabled=true;
+    subBtn.textContent='Sending...';
+    status.className='form-status';
+    status.textContent='';
+    var fd=new FormData(form);
+    if(isAgency)fd.set('inquiry_type','White-label agency partner');
+    var payload={};
+    fd.forEach(function(v,k){payload[k]=v;});
+    fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)
+    }).then(function(res){
+      return res.json().catch(function(){return{};}).then(function(data){return{ok:res.ok&&data.success===true,msg:data.message};});
+    }).then(function(out){
+      if(out.ok){
+        status.className='form-status is-success';
+        status.textContent='Message sent. I will inspect your store and reply to your email.';
+        form.reset();
+      }else{
+        status.className='form-status is-error';
+        status.textContent='Could not send right now. Please email aum@aumvasava.me directly.';
+      }
+    }).catch(function(){
+      status.className='form-status is-error';
+      status.textContent='Network error. Please email aum@aumvasava.me directly.';
+    }).then(function(){
+      subBtn.disabled=false;
+      subBtn.textContent=origText;
+    });
   });
 }
-syncMail();
 })();

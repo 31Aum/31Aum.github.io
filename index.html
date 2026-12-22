@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Aum Vasava: Shopify Tracking &amp; Theme Cleanup</title>
-  <meta name="description" content="Fixed-price Checkout Extensibility Web Pixels, Consent Mode v2, and storefront tag cleanup built ahead of Shopify's March 1, 2027 ScriptTag cutoff.">
+  <title>Aum Vasava: Shopify Attribution &amp; Performance Engineering</title>
+  <meta name="description" content="Specialized Customer Events Web Pixels, Consent Mode v2, and storefront script cleanup for $1M-$5M Shopify brands and paid-media agencies.">
   <link rel="canonical" href="https://aumvasava.me/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aumvasava.me/">
-  <meta property="og:title" content="Aum Vasava: Shopify Tracking &amp; Theme Cleanup">
-  <meta property="og:description" content="Fix broken Shopify tracking and bloated themes.">
+  <meta property="og:title" content="Aum Vasava: Shopify Attribution &amp; Performance Engineering">
+  <meta property="og:description" content="Stop feeding Meta and Google Ads broken Shopify order data.">
   <meta name="theme-color" content="#0B0C0E">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563EB'/%3E%3Cpath d='M9 22L14 10h2.5L21.5 22h-2.4l-1.1-3h-5.4l-1.1 3H9zm4.3-5h3.9l-1.95-5.3L13.3 17z' fill='%23FFFFFF'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap">
   <script>
     (function () {
       var t = 'dark';
@@ -42,65 +42,93 @@
       <a class="wordmark" href="#top">Aum Vasava</a>
 
       <nav class="header-nav" aria-label="Primary">
-        <a class="nav-link" href="#problems">Problems</a>
+        <a class="nav-link" href="#why">Why fix it</a>
         <a class="nav-link" href="#proof">Proof</a>
         <a class="nav-link" href="#services">Services</a>
         <a class="nav-link" href="#faq">FAQ</a>
 
         <button class="theme-btn" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
-          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
-          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
         </button>
 
-        <button class="btn btn-primary btn-header" type="button" data-open-audit>
-          <span class="label-desktop">Request audit</span>
-          <span class="label-mobile">Audit</span>
-        </button>
+        <a class="btn btn-primary btn-header" href="#contact">Get in touch</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- Band 1: Editorial Hero -->
+    <!-- Hero (7/5 asymmetric split) -->
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-main">
-          <h1 class="hero-title">Fix broken Shopify tracking and bloated themes.</h1>
-          <p class="hero-lead">Fixed-price Checkout Extensibility Web Pixels, Consent Mode v2, and storefront tag cleanup built ahead of Shopify's March 1, 2027 ScriptTag cutoff.</p>
+          <p class="hero-category mono">Shopify attribution &amp; performance engineering</p>
+          <h1 class="hero-title">Stop feeding Meta and Google Ads broken Shopify order data.</h1>
+          <p class="hero-lead">Specialized Customer Events Web Pixels, Consent Mode v2, and storefront script cleanup for $1M-$5M Shopify brands and paid-media agencies. Built once on staging so you own the code with $0/mo app lock-in.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary" type="button" data-open-audit>Request 5-min audit</button>
-            <button class="btn btn-hairline btn-copy" type="button" data-copy-email data-copied-label="Copied email">
-              <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 6 9 17l-5-5"/>
-              </svg>
-              <span class="copy-label">Copy aum@aumvasava.me</span>
-            </button>
+            <a class="btn btn-primary" href="#contact">Start a project</a>
+            <a class="btn btn-secondary" href="#proof">See before &amp; after</a>
           </div>
         </div>
 
-        <dl class="hero-anchors" aria-label="Verified delivery benchmarks">
-          <div class="anchor-row">
-            <dt>GA4 Order Parity</dt>
-            <dd class="mono tone-pass">1:1</dd>
+        <aside class="recon-card" aria-label="Order reconciliation snapshot">
+          <div class="recon-head">
+            <h2 class="recon-title">Why ad spend leaks on Shopify</h2>
+            <span class="mono recon-tag">Snapshot</span>
           </div>
-          <div class="anchor-row">
-            <dt>Recurring App Fees</dt>
-            <dd class="mono">0</dd>
+
+          <div class="recon-rows">
+            <div class="recon-row">
+              <div class="recon-row-top">
+                <span class="recon-label">Shopify Orders</span>
+                <span class="mono recon-value">1,240</span>
+              </div>
+              <div class="recon-row-sub">
+                <span class="recon-status">Source of truth</span>
+              </div>
+            </div>
+
+            <div class="recon-row">
+              <div class="recon-row-top">
+                <span class="recon-label">GA4 (Broken setup)</span>
+                <span class="mono recon-value tone-error">892</span>
+              </div>
+              <div class="recon-row-sub">
+                <span class="mono recon-badge tone-error">-28% missing</span>
+                <span class="recon-fix">Fixed: Modeled + verified</span>
+              </div>
+            </div>
+
+            <div class="recon-row">
+              <div class="recon-row-top">
+                <span class="recon-label">Meta &amp; Google Ads</span>
+                <span class="mono recon-value tone-warn">1,590</span>
+              </div>
+              <div class="recon-row-sub">
+                <span class="mono recon-badge tone-warn">+28% double-counted</span>
+                <span class="recon-fix">Fixed: Deduplicated via <code>event_id</code></span>
+              </div>
+            </div>
+
+            <div class="recon-row">
+              <div class="recon-row-top">
+                <span class="recon-label">Mobile Load Overhead</span>
+                <span class="mono recon-value tone-error">485 reqs</span>
+              </div>
+              <div class="recon-row-sub">
+                <span class="mono recon-badge tone-error">Dead app scripts</span>
+                <span class="recon-fix">Fixed: Cleaned on staging</span>
+              </div>
+            </div>
           </div>
-          <div class="anchor-row">
-            <dt>Code Ownership</dt>
-            <dd class="mono">100%</dd>
-          </div>
-        </dl>
+
+          <p class="recon-caption">Illustrative gap vs. native Customer Events &amp; Consent Mode v2 architecture.</p>
+        </aside>
       </div>
     </section>
 
@@ -118,140 +146,151 @@
       </div>
     </section>
 
-    <!-- Band 2: Why Stores Lose Revenue -->
-    <section class="band reveal" id="problems" aria-labelledby="problems-heading">
-      <div class="container">
-        <div class="band-head">
-          <h2 class="band-title" id="problems-heading">Why your numbers stop matching</h2>
-          <p class="band-sub">Most Shopify stores lose attribution and mobile speed silently until ad ROAS drops.</p>
+    <!-- Why Brands Bring Me In -->
+    <section class="band reveal" id="why" aria-labelledby="why-heading">
+      <div class="container split-12">
+        <div class="split-sticky">
+          <h2 class="band-title" id="why-heading">Why stores bring me in</h2>
+          <p class="band-sub">Broken tracking and theme bloat quietly tax every ad dollar until ROAS drifts and bids chase bad signals.</p>
         </div>
 
-        <div class="three-col-split">
-          <article class="split-col">
-            <h3 class="col-title">Missing &amp; double-counted orders</h3>
-            <p class="col-body">GA4 shows fewer orders than Shopify while Meta and Google Ads both claim the same purchase. Smart bidding optimizes on bad signals and wastes spend.</p>
+        <div class="why-list">
+          <article class="why-row">
+            <h3 class="why-title">Stop ad platforms bidding on duplicate orders</h3>
+            <p class="why-body">When Meta, Google Ads, and GA4 disagree with Shopify, smart bidding optimizes on noisy data. Clean Customer Events pixels and <code>event_id</code> deduplication feed your ad accounts real purchase numbers.</p>
           </article>
 
-          <article class="split-col">
-            <h3 class="col-title">March 1, 2027 ScriptTag cutoff</h3>
-            <p class="col-body">Non-Plus checkout.liquid scripts retired August 26, 2026, and Shopify removes storefront ScriptTag on March 1, 2027. Unmigrated pixels silently drop checkout and EU/UK consent data.</p>
+          <article class="why-row">
+            <h3 class="why-title">Stop losing mobile paid clicks to dead app code</h3>
+            <p class="why-body">Uninstalled Shopify apps leave blocking scripts and duplicate tags inside <code>theme.liquid</code>. Stripping them speeds up mobile product pages so paid traffic actually converts.</p>
           </article>
 
-          <article class="split-col">
-            <h3 class="col-title">Ghost scripts from uninstalled apps</h3>
-            <p class="col-body">Apps you deleted months ago leave blocking scripts and duplicate tags in theme.liquid, slowing mobile product pages and hurting paid conversion.</p>
+          <article class="why-row">
+            <h3 class="why-title">Stop paying $1,500+/yr for tracking apps</h3>
+            <p class="why-body">Instead of renting a monthly tracking subscription forever, you get native Shopify Web Pixel code built directly inside your store that you own outright.</p>
+          </article>
+
+          <article class="why-row">
+            <h3 class="why-title">Stay ahead of Shopify's March 1, 2027 cutoff</h3>
+            <p class="why-body">Non-Plus <code>checkout.liquid</code> scripts retired in August 2026 and storefront ScriptTag shuts down March 1, 2027. Migrating cleanly now prevents silent checkout and EU/UK consent tracking drops.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Band 3: Interactive Before / After Proof -->
+    <!-- Side-by-Side Visual Proof -->
     <section class="band reveal" id="proof" aria-labelledby="proof-heading">
       <div class="container">
-        <div class="proof-top">
-          <div class="proof-heading-block">
-            <h2 class="band-title" id="proof-heading">Measured on real stores, verified in sandbox.</h2>
-            <p class="band-sub" id="proof-source-line">Anonymized US mid-market Shopify store audit, Dec 2026.</p>
-          </div>
-
-          <div class="seg-control" role="tablist" aria-label="Audit comparison" id="proof-tabs">
-            <span class="seg-indicator" id="seg-indicator" aria-hidden="true"></span>
-            <button class="seg-tab" type="button" role="tab" id="tab-before" aria-selected="true" aria-controls="ledger-before" data-proof-tab="before">Before: Live Store Audit</button>
-            <button class="seg-tab" type="button" role="tab" id="tab-after" aria-selected="false" aria-controls="ledger-after" data-proof-tab="after">After: Verified Sandbox Build</button>
-          </div>
+        <div class="band-head">
+          <h2 class="band-title" id="proof-heading">Before vs. after, measured directly</h2>
+          <p class="band-sub">Side-by-side comparison of an anonymized mid-market Shopify store audit and a clean Shopify Plus dev sandbox build.</p>
         </div>
 
-        <div class="ledger" id="ledger-before" role="tabpanel" aria-labelledby="tab-before">
-          <div class="ledger-row">
-            <div class="ledger-label">Network requests</div>
-            <div class="ledger-val mono tone-error">485</div>
-            <div class="ledger-note">Bloated storefront and checkout beacons</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">Payload</div>
-            <div class="ledger-val mono tone-warn">7.6 MB / 22.1 MB</div>
-            <div class="ledger-note">Transferred vs. decoded resource weight</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">Finish time</div>
-            <div class="ledger-val mono tone-error">47.86s</div>
-            <div class="ledger-note">Long tail from redundant third-party scripts</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">Console errors</div>
-            <div class="ledger-val mono tone-error">28</div>
-            <div class="ledger-note">Uninstalled app residue and failing tags</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">GA4 properties</div>
-            <div class="ledger-val mono tone-warn">2 simultaneous</div>
-            <div class="ledger-note mono">G-***MVD0TF, G-***JPCEF8</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">Merchant Center tags</div>
-            <div class="ledger-val mono tone-warn">2 competing</div>
-            <div class="ledger-note">Duplicate feed tags firing on storefront</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">Google Ads conversions</div>
-            <div class="ledger-val mono tone-error">Duplicate</div>
-            <div class="ledger-note mono">AW-***8482 firing repeated hits</div>
-          </div>
-        </div>
+        <div class="proof-split">
+          <article class="proof-card proof-card--before">
+            <div class="proof-card-head">
+              <div>
+                <h3 class="proof-card-title">Before: Audited Shopify Store</h3>
+                <p class="proof-card-source">Anonymized US Mid-Market Store, Dec 2026</p>
+              </div>
+              <span class="mono state-chip state-chip--error">Broken</span>
+            </div>
 
-        <div class="ledger" id="ledger-after" role="tabpanel" aria-labelledby="tab-after" hidden>
-          <div class="ledger-row">
-            <div class="ledger-label">Duplicate tags</div>
-            <div class="ledger-val mono tone-pass">0</div>
-            <div class="ledger-note">Single clean property loader verified</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">Ghost script errors</div>
-            <div class="ledger-val mono tone-pass">0</div>
-            <div class="ledger-note">Removed uninstalled app snippets and legacy loaders</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">Custom Web Pixel</div>
-            <div class="ledger-val mono tone-pass">Active</div>
-            <div class="ledger-note">Sandboxed Customer Events, Permission: Not required</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">Tag loader status</div>
-            <div class="ledger-val mono tone-pass">200</div>
-            <div class="ledger-note mono">gtag/js loaded cleanly once</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">GA4 collect hit</div>
-            <div class="ledger-val mono tone-pass">204</div>
-            <div class="ledger-note mono">collect?v=2 with gcs=G111</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">Deduplication</div>
-            <div class="ledger-val mono tone-pass">Active</div>
-            <div class="ledger-note mono">Shared event_id across checkout events</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-label">GA4 Realtime parity</div>
-            <div class="ledger-val mono tone-pass">2/2</div>
-            <div class="ledger-note mono">Purchasers: 2, purchase: 2, begin_checkout: 2</div>
-          </div>
+            <div class="metric-bars">
+              <div class="metric-bar-item">
+                <div class="metric-bar-top">
+                  <span class="mono metric-num tone-error">485</span>
+                  <span class="metric-desc">network requests (<code>7.6 MB</code> transferred, <code>47.86s</code> full finish)</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <span class="bar-fill bar-fill--error" style="width: 96%;"></span>
+                </div>
+              </div>
+
+              <div class="metric-bar-item">
+                <div class="metric-bar-top">
+                  <span class="mono metric-num tone-error">28</span>
+                  <span class="metric-desc">console &amp; broken script errors</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <span class="bar-fill bar-fill--error" style="width: 78%;"></span>
+                </div>
+              </div>
+
+              <div class="metric-bar-item">
+                <div class="metric-bar-top">
+                  <span class="mono metric-num tone-warn">2x</span>
+                  <span class="metric-desc">duplicate GA4, Merchant Center &amp; Google Ads tags firing together</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <span class="bar-fill bar-fill--warn" style="width: 82%;"></span>
+                </div>
+              </div>
+            </div>
+
+            <p class="proof-takeaway">Inflated conversion counts, heavy mobile payload, and legacy checkout scripts failing silently.</p>
+          </article>
+
+          <article class="proof-card proof-card--after">
+            <div class="proof-card-head">
+              <div>
+                <h3 class="proof-card-title">After: Clean Sandbox Build</h3>
+                <p class="proof-card-source">Shopify Plus Dev Sandbox <code>pixel-sandbox-2026</code>, Dec 22, 2026</p>
+              </div>
+              <span class="mono state-chip state-chip--pass">Verified</span>
+            </div>
+
+            <div class="metric-bars">
+              <div class="metric-bar-item">
+                <div class="metric-bar-top">
+                  <span class="mono metric-num tone-pass">0</span>
+                  <span class="metric-desc">duplicate tags &amp; failed ghost scripts</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <span class="bar-fill bar-fill--pass" style="width: 6%;"></span>
+                </div>
+              </div>
+
+              <div class="metric-bar-item">
+                <div class="metric-bar-top">
+                  <span class="mono metric-num tone-pass">1:1</span>
+                  <span class="metric-desc">verified GA4 Realtime purchase parity (<code>2/2</code> orders matched)</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <span class="bar-fill bar-fill--pass" style="width: 100%;"></span>
+                </div>
+              </div>
+
+              <div class="metric-bar-item">
+                <div class="metric-bar-top">
+                  <span class="mono metric-num tone-accent">Active</span>
+                  <span class="metric-desc">native Customer Events Web Pixel + Consent Mode v2 (<code>gcs=G111</code>, <code>200</code>/<code>204</code> clean beacons)</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <span class="bar-fill bar-fill--accent" style="width: 100%;"></span>
+                </div>
+              </div>
+            </div>
+
+            <p class="proof-takeaway">Single source of truth across checkout events with zero third-party tracking bloat.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Band 4: Fixed-Scope Services & Full-Stack Bundle -->
+    <!-- Services & Full-Stack Bundle -->
     <section class="band reveal" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="services-head">
-          <h2 class="band-title" id="services-heading">Fixed-scope engagements.</h2>
-          <span class="mode-tag" id="mode-tag" hidden>Agency white-label rates</span>
+          <h2 class="band-title" id="services-heading">Fixed-scope services</h2>
+          <span class="mode-tag mono" id="mode-tag" hidden>Agency white-label rates</span>
         </div>
 
         <div class="services-split">
           <article class="offer">
             <h3 class="offer-title">Checkout Extensibility, Web Pixels &amp; Consent Mode v2</h3>
             <div class="offer-meta-line">
-              <span class="offer-quote" id="pkg1-price">Fixed scope &amp; timeline confirmed after audit</span>
+              <span class="offer-quote" id="pkg1-price">Fixed quote after store review</span>
             </div>
             <p class="offer-subhead">What's included</p>
             <ul class="offer-list">
@@ -261,13 +300,13 @@
               <li>End-to-end Bogus Gateway checkout verification in GA4 Realtime + DevTools Network</li>
               <li>Written technical handover &amp; rollback documentation</li>
             </ul>
-            <button class="offer-cta" type="button" data-open-audit data-package="Web Pixels & Consent Mode v2">Request tracking audit</button>
+            <a class="offer-cta" href="#contact" data-select-package="Web Pixels & Consent Mode v2">Inquire about tracking</a>
           </article>
 
           <article class="offer">
             <h3 class="offer-title">Duplicate Tag, Ghost Script &amp; Mobile Speed Cleanup</h3>
             <div class="offer-meta-line">
-              <span class="offer-quote" id="pkg2-price">Fixed scope &amp; timeline confirmed after audit</span>
+              <span class="offer-quote" id="pkg2-price">Fixed quote after store review</span>
             </div>
             <p class="offer-subhead">What's included</p>
             <ul class="offer-list">
@@ -277,7 +316,7 @@
               <li>Mobile Core Web Vitals cleanup (<code>LCP &lt;= 2.5s</code>, <code>INP &lt;= 200ms</code>, <code>CLS &lt;= 0.1</code> targets)</li>
               <li>Built and QA-tested on a duplicated staging theme before publishing</li>
             </ul>
-            <button class="offer-cta" type="button" data-open-audit data-package="Tag, Ghost Script & Speed Cleanup">Request cleanup audit</button>
+            <a class="offer-cta" href="#contact" data-select-package="Tag, Ghost Script & Speed Cleanup">Inquire about cleanup</a>
           </article>
         </div>
 
@@ -285,12 +324,12 @@
           <div class="bundle-main">
             <h3 class="offer-title bundle-title">Full-Stack Bundle: Tracking Migration + Storefront Speed Cleanup</h3>
             <div class="bundle-meta">
-              <span class="offer-quote" id="bundle-price">Bundled below standalone rates | Timeline confirmed after audit</span>
+              <span class="offer-quote" id="bundle-price">Bundled below standalone rates | Scope confirmed after review</span>
             </div>
             <p class="bundle-copy">Includes every deliverable from both packages in a single staging sprint: complete Customer Events &amp; Consent Mode v2 migration plus full duplicate-tag and ghost-script theme cleanup, verified end-to-end before launch.</p>
           </div>
           <div class="bundle-action">
-            <button class="btn btn-primary" type="button" data-open-audit data-package="Full-Stack Bundle (Both Packages)">Request bundle audit</button>
+            <a class="btn btn-primary" href="#contact" data-select-package="Full-Stack Bundle (Both Packages)">Inquire about bundle</a>
           </div>
         </article>
 
@@ -301,7 +340,7 @@
       </div>
     </section>
 
-    <!-- Band 5: Safe 3-Step Delivery -->
+    <!-- Safe 3-Step Delivery -->
     <section class="band reveal" id="delivery" aria-labelledby="delivery-heading">
       <div class="container">
         <div class="band-head">
@@ -310,27 +349,27 @@
 
         <div class="three-col-split">
           <article class="split-col">
-            <h3 class="col-title">1. Free 5-minute Loom audit</h3>
-            <p class="col-body">Send your URL. You get a quick Loom showing exact duplicate tags, console errors, and a locked fixed quote.</p>
+            <h3 class="col-title">1. Store review &amp; fixed quote</h3>
+            <p class="col-body">Share your store URL. You get a clear breakdown of duplicate tags, console errors, and a locked fixed quote before work begins.</p>
           </article>
 
           <article class="split-col">
             <h3 class="col-title">2. Safe staging build</h3>
-            <p class="col-body">Collaborator access only, zero customer PII. Theme edits run on a duplicated staging copy and pixels run inside Shopify's isolated sandbox.</p>
+            <p class="col-body">Scoped collaborator access only, zero customer PII. Theme edits run on a duplicated staging copy and pixels run inside Shopify's isolated sandbox.</p>
           </article>
 
           <article class="split-col">
-            <h3 class="col-title">3. Live verification &amp; handover</h3>
-            <p class="col-body">Verified in GA4 Realtime and DevTools Network with a test order. You own 100% of the code with zero monthly app fees.</p>
+            <h3 class="col-title">3. Verified handover</h3>
+            <p class="col-body">Tested end-to-end in GA4 Realtime and DevTools Network with a test order. You own 100% of the code with zero monthly app fees.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Band 6: Common Questions -->
+    <!-- Common Questions -->
     <section class="band reveal" id="faq" aria-labelledby="faq-heading">
-      <div class="container faq-layout">
-        <div class="faq-intro">
+      <div class="container split-12">
+        <div class="split-sticky">
           <h2 class="band-title" id="faq-heading">Common questions</h2>
           <p class="band-sub">Straight answers before you share collaborator access.</p>
         </div>
@@ -354,25 +393,72 @@
           </details>
           <details class="faq-item">
             <summary class="faq-q">How is the fixed quote calculated?</summary>
-            <p class="faq-a">The quote depends on active ad channels (GA4, Google Ads, Meta, Merchant Center), consent/CMP complexity, and how many legacy scripts need cleanup. You receive a locked fixed quote after the 5-minute audit before any work starts.</p>
+            <p class="faq-a">The quote depends on active ad channels (GA4, Google Ads, Meta, Merchant Center), consent/CMP complexity, and how many legacy scripts need cleanup. You receive a locked fixed quote before any work starts.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Band 7: Closing CTA -->
-    <section class="band band-closing reveal" aria-labelledby="closing-heading">
-      <div class="container closing-inner">
-        <h2 class="closing-title" id="closing-heading">Want a 5-minute Loom audit of your storefront tags?</h2>
-        <div class="closing-actions">
-          <button class="btn btn-primary" type="button" data-open-audit>Request 5-min audit</button>
-          <button class="btn btn-link btn-copy" type="button" data-copy-email data-copied-label="Copied email">
-            <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5"/>
-            </svg>
-            <span class="copy-label">aum@aumvasava.me</span>
-          </button>
+    <!-- Inline Direct Contact Form (Web3Forms) -->
+    <section class="band band-contact reveal" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <h2 class="band-title" id="contact-heading">Tell me what is broken on your store</h2>
+          <p class="band-sub">Share your store URL and what you are seeing. I will inspect your live tags and reply with a clear scope and fixed quote.</p>
+
+          <div class="contact-direct">
+            <span class="direct-label">Direct email</span>
+            <button class="btn btn-secondary btn-copy" type="button" data-copy-email data-copied-label="Copied email">
+              <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              <span class="copy-label">aum@aumvasava.me</span>
+            </button>
+          </div>
         </div>
+
+        <form class="contact-panel" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="a11dfabb-ba0f-427e-aa24-704d86f32391">
+          <input type="hidden" name="subject" value="New store inquiry from aumvasava.me">
+          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
+
+          <div class="field">
+            <label for="contact-email">Your email</label>
+            <input type="email" id="contact-email" name="email" placeholder="founder@yourbrand.com" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="contact-url">Store URL</label>
+            <input type="text" id="contact-url" name="store_url" placeholder="yourbrand.com" autocomplete="url" inputmode="url" required>
+          </div>
+
+          <div class="field">
+            <label for="contact-package">What do you need help with?</label>
+            <div class="select-wrap">
+              <select id="contact-package" name="service">
+                <option value="Not sure yet" selected>Not sure yet</option>
+                <option value="Web Pixels & Consent Mode v2">Web Pixels &amp; Consent Mode v2</option>
+                <option value="Tag, Ghost Script & Speed Cleanup">Tag, Ghost Script &amp; Speed Cleanup</option>
+                <option value="Full-Stack Bundle (Both Packages)">Full-Stack Bundle (Both Packages)</option>
+              </select>
+              <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Ad channels, GA4 mismatch, or store context (optional)"></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="submit" id="contact-submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -380,63 +466,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span class="footer-brand">&copy; 2026 Aum Vasava</span>
-      <div class="footer-links">
-        <a href="mailto:aum@aumvasava.me">aum@aumvasava.me</a>
-        <a href="https://github.com/31Aum" rel="noopener">GitHub</a>
-      </div>
+      <a class="footer-email mono" href="mailto:aum@aumvasava.me">aum@aumvasava.me</a>
     </div>
   </footer>
-
-  <dialog class="audit-dialog" id="audit-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-sheet">
-      <div class="dialog-head">
-        <h2 class="dialog-title" id="dialog-title">Request a 5-minute audit</h2>
-        <button class="icon-close" type="button" id="dialog-close" aria-label="Close audit dialog">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <form class="dialog-form" id="audit-form">
-        <div class="field">
-          <label for="audit-url">Store URL</label>
-          <input type="text" id="audit-url" name="url" placeholder="yourbrand.com" autocomplete="url" inputmode="url">
-        </div>
-
-        <div class="field">
-          <label for="audit-package">Package</label>
-          <div class="select-wrap">
-            <select id="audit-package" name="package">
-              <option value="Not sure - 5-min audit first" selected>Not sure - 5-min audit first</option>
-              <option value="Web Pixels & Consent Mode v2">Web Pixels &amp; Consent Mode v2</option>
-              <option value="Tag, Ghost Script & Speed Cleanup">Tag, Ghost Script &amp; Speed Cleanup</option>
-              <option value="Full-Stack Bundle (Both Packages)">Full-Stack Bundle (Both Packages)</option>
-            </select>
-            <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="audit-note">Optional note</label>
-          <textarea id="audit-note" name="note" rows="3" placeholder="Ad channels, GA4 mismatch, or timeline"></textarea>
-        </div>
-
-        <div class="dialog-actions">
-          <a class="btn btn-primary btn-full" id="mailto-submit" href="mailto:aum@aumvasava.me?subject=Shopify%20Tracking%20Audit">Open in email app</a>
-          <button class="btn btn-hairline btn-full btn-copy" type="button" id="copy-draft">
-            <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5"/>
-            </svg>
-            <span class="copy-label">Copy ready-to-send email</span>
-          </button>
-        </div>
-        <p class="dialog-status" id="dialog-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </dialog>
 
   <script src="app.js" defer></script>
 </body>
