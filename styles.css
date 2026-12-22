@@ -1242,6 +1242,13 @@ html.js .reveal.is-visible {
    Responsive Breakpoints
    ========================================================================= */
 @media (max-width: 980px) {
+  .hero-grid,
+  .split-12,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--raw-space-32);
+  }
+
   .hero-main,
   .recon-card,
   .split-sticky,
@@ -1249,7 +1256,7 @@ html.js .reveal.is-visible {
   .faq-list,
   .contact-copy,
   .contact-panel {
-    grid-column: 1 / 13;
+    grid-column: 1 / -1;
   }
 
   .split-sticky {
@@ -1335,6 +1342,12 @@ html.js .reveal.is-visible {
   .recon-row,
   .recon-caption {
     padding-inline: var(--raw-space-16);
+  }
+
+  .recon-row-sub {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
   }
 
   .stack-list {
