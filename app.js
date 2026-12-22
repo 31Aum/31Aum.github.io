@@ -65,9 +65,9 @@ function setQuote(el,text,agency){
 function setAgency(on,sync){
   isAgency=on;
   if(mTag)mTag.hidden=!on;
-  setQuote(p1,on?'$650 flat wholesale':'Fixed quote after 5-min audit',on);
-  setQuote(p2,on?'$550 flat wholesale':'Fixed quote after 5-min audit',on);
-  setQuote(pb,on?'$1,050 flat wholesale':'Bundled below standalone rates',on);
+  setQuote(p1,on?'$650 flat wholesale | White-label handover':'Fixed scope & timeline confirmed after audit',on);
+  setQuote(p2,on?'$550 flat wholesale | White-label staging cleanup':'Fixed scope & timeline confirmed after audit',on);
+  setQuote(pb,on?'$1,050 flat wholesale | White-label full sprint':'Bundled below standalone rates | Timeline confirmed after audit',on);
   if(mBtn)mBtn.textContent=on?'Viewing white-label partner rates. Switch to direct view':'Paid-media agency? View white-label partner rates';
   if(sync&&history.replaceState){
     var u=new URL(location.href);
