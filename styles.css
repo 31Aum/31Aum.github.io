@@ -55,7 +55,7 @@
   --raw-space-40: 2.5rem;
   --raw-space-48: 3rem;
   --raw-space-64: 4rem;
-  --raw-space-band: clamp(4.5rem, 9vw, 8rem);
+  --raw-space-band: clamp(4.5rem, 8.5vw, 7.5rem);
 
   --raw-radius-sm: 4px;
   --raw-radius-md: 6px;
@@ -92,7 +92,6 @@
   --font-sans: var(--raw-font-sans);
   --font-mono: var(--raw-font-mono);
 
-  /* Dark-mode perceptual compensation per impeccable/typeset.md */
   --body-leading: 1.58;
   --body-tracking: 0.005em;
 
@@ -130,7 +129,7 @@
 }
 
 /* =========================================================================
-   Base & Browser Surfaces (per impeccable/craft-floor.md)
+   Base & Browser Surfaces
    ========================================================================= */
 *,
 *::before,
@@ -199,7 +198,8 @@ code {
   font-size: 0.86em;
   font-variant-numeric: tabular-nums;
   background-color: var(--color-surface);
-  padding: 2px 6px;
+  border: 1px solid var(--color-border);
+  padding: 1px 6px;
   border-radius: var(--raw-radius-sm);
 }
 
@@ -225,7 +225,7 @@ code {
 }
 
 /* =========================================================================
-   Scroll Reveal (progressive, visible by default without JS / reduced motion)
+   Scroll Reveal
    ========================================================================= */
 html.js .reveal {
   opacity: 0;
@@ -272,6 +272,11 @@ html.js .reveal.is-visible {
   border-top: 1px solid var(--color-border);
 }
 
+.band-head {
+  margin-bottom: var(--raw-space-40);
+  max-width: 64ch;
+}
+
 .band-title {
   margin: 0;
   font-family: var(--font-display);
@@ -286,7 +291,7 @@ html.js .reveal.is-visible {
   margin: var(--raw-space-12) 0 0;
   color: var(--color-ink-secondary);
   font-size: 1rem;
-  max-width: 60ch;
+  max-width: 62ch;
   text-wrap: pretty;
 }
 
@@ -317,12 +322,14 @@ html.js .reveal.is-visible {
   letter-spacing: -0.015em;
   text-decoration: none;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .header-nav {
   display: flex;
   align-items: center;
   gap: var(--raw-space-24);
+  flex-shrink: 0;
 }
 
 .nav-link {
@@ -351,6 +358,7 @@ html.js .reveal.is-visible {
   background: transparent;
   color: var(--color-ink-secondary);
   cursor: pointer;
+  flex-shrink: 0;
   transition: color var(--raw-dur-fast) var(--raw-ease), border-color var(--raw-dur-fast) var(--raw-ease);
 }
 
@@ -442,11 +450,11 @@ html.js .reveal.is-visible {
 }
 
 /* =========================================================================
-   Band 1: Editorial Hero (asymmetric 12-col split)
+   Band 1: Editorial Hero
    ========================================================================= */
 .hero {
   padding-top: clamp(3.5rem, 8vw, 6.5rem);
-  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
 }
 
 .hero-grid {
@@ -519,7 +527,80 @@ html.js .reveal.is-visible {
 }
 
 /* =========================================================================
-   Band 2: Open Editorial Before / After Ledger
+   Supported Stack Strip
+   ========================================================================= */
+.stack-strip {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--raw-space-20);
+}
+
+.stack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--raw-space-12) var(--raw-space-24);
+}
+
+.stack-list li {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   Shared 3-Column Hairline Split (#problems & #delivery)
+   ========================================================================= */
+.three-col-split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.split-col {
+  padding-top: var(--raw-space-32);
+  padding-right: var(--raw-space-32);
+  padding-bottom: var(--raw-space-8);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--raw-space-12);
+}
+
+.split-col:nth-child(2) {
+  padding-left: var(--raw-space-32);
+}
+
+.split-col:last-child {
+  padding-left: var(--raw-space-32);
+  padding-right: 0;
+  border-right: none;
+}
+
+.col-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.col-body {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: var(--body-leading);
+  color: var(--color-ink-secondary);
+  text-wrap: pretty;
+}
+
+/* =========================================================================
+   Band 3: Interactive Before / After Ledger
    ========================================================================= */
 .proof-top {
   display: grid;
@@ -610,13 +691,13 @@ html.js .reveal.is-visible {
 }
 
 /* =========================================================================
-   Band 3: Open 2-Column Fixed-Price Services (vertical hairline, no boxes)
+   Band 4: Fixed-Scope Services & Full-Stack Bundle
    ========================================================================= */
 .services-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--raw-space-16);
+  gap: var(--raw-space-8) var(--raw-space-16);
   flex-wrap: wrap;
   margin-bottom: var(--raw-space-40);
 }
@@ -652,44 +733,54 @@ html.js .reveal.is-visible {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.75rem, 2.7vw, 2.25rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 2.5vw, 2.15rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
   max-width: 24ch;
   text-wrap: balance;
 }
 
-.offer-price-line {
+.offer-meta-line,
+.bundle-meta {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--raw-space-16);
+  flex-wrap: wrap;
   width: 100%;
-  margin-top: var(--raw-space-24);
-  padding-bottom: var(--raw-space-20);
+  margin-top: var(--raw-space-20);
+  padding-bottom: var(--raw-space-16);
   border-bottom: 1px solid var(--color-border);
-}
-
-.offer-price {
-  font-size: 1.625rem;
-  font-weight: 500;
-  color: var(--color-ink);
 }
 
 .offer-term {
   font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.offer-quote {
+  font-size: 0.875rem;
   color: var(--color-ink-secondary);
 }
 
-.offer-mode-note {
-  margin: var(--raw-space-12) 0 0;
-  font-size: 0.875rem;
+.offer-quote.is-agency {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
   color: var(--color-accent-text);
+}
+
+.offer-subhead {
+  margin: var(--raw-space-20) 0 var(--raw-space-12);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
 .offer-list {
   list-style: none;
-  margin: var(--raw-space-24) 0 var(--raw-space-32);
+  margin: 0 0 var(--raw-space-32);
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -733,14 +824,50 @@ html.js .reveal.is-visible {
   color: var(--color-accent-text);
 }
 
+/* Full-Stack Bundle hairline-bordered editorial row */
+.bundle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--raw-space-32);
+  align-items: center;
+  margin-top: var(--raw-space-16);
+  padding: var(--raw-space-32);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+}
+
+.bundle-title {
+  max-width: none;
+}
+
+.bundle-meta {
+  justify-content: flex-start;
+  gap: var(--raw-space-24);
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-top: var(--raw-space-12);
+}
+
+.bundle-copy {
+  margin: var(--raw-space-16) 0 0;
+  font-size: 0.9375rem;
+  color: var(--color-ink-secondary);
+  max-width: 72ch;
+  line-height: var(--body-leading);
+  text-wrap: pretty;
+}
+
+.bundle-action {
+  flex-shrink: 0;
+}
+
 .services-foot {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--raw-space-24);
   flex-wrap: wrap;
-  padding-top: var(--raw-space-20);
-  border-top: 1px solid var(--color-border);
+  padding-top: var(--raw-space-24);
 }
 
 .safety-line {
@@ -768,10 +895,82 @@ html.js .reveal.is-visible {
 }
 
 /* =========================================================================
-   Band 4: Closing CTA & Footer
+   Band 6: FAQ (2-column asymmetric editorial layout)
+   ========================================================================= */
+.faq-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--raw-space-32);
+  align-items: start;
+}
+
+.faq-intro {
+  grid-column: 1 / 5;
+  position: sticky;
+  top: 92px;
+}
+
+.faq-list {
+  grid-column: 6 / 13;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq-q {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--raw-space-16);
+  padding-block: var(--raw-space-20);
+  min-height: 52px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: color var(--raw-dur-fast) var(--raw-ease);
+}
+
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-q:hover {
+  color: var(--color-accent-text);
+}
+
+.faq-q::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--color-ink-secondary);
+  flex-shrink: 0;
+}
+
+.faq-item[open] .faq-q::after {
+  content: "-";
+  color: var(--color-accent-text);
+}
+
+.faq-a {
+  margin: 0;
+  padding-bottom: var(--raw-space-20);
+  font-size: 0.9375rem;
+  line-height: var(--body-leading);
+  color: var(--color-ink-secondary);
+  max-width: 62ch;
+}
+
+/* =========================================================================
+   Band 7: Closing CTA & Footer
    ========================================================================= */
 .band-closing {
-  padding-block: clamp(5rem, 10vw, 8.5rem);
+  padding-block: clamp(4.5rem, 9vw, 8rem);
 }
 
 .closing-inner {
@@ -887,6 +1086,7 @@ html.js .reveal.is-visible {
   background: transparent;
   color: var(--color-ink-secondary);
   cursor: pointer;
+  flex-shrink: 0;
   transition: color var(--raw-dur-fast) var(--raw-ease);
 }
 
@@ -1008,6 +1208,23 @@ html.js .reveal.is-visible {
     justify-self: start;
   }
 
+  .three-col-split {
+    grid-template-columns: 1fr;
+  }
+
+  .split-col,
+  .split-col:nth-child(2),
+  .split-col:last-child {
+    padding: var(--raw-space-24) 0;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .split-col:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
   .offer {
     padding-right: var(--raw-space-24);
   }
@@ -1015,11 +1232,31 @@ html.js .reveal.is-visible {
   .offer:last-child {
     padding-left: var(--raw-space-24);
   }
+
+  .bundle-row {
+    grid-template-columns: 1fr;
+    gap: var(--raw-space-24);
+    padding: var(--raw-space-24);
+  }
+
+  .faq-intro,
+  .faq-list {
+    grid-column: 1 / 13;
+  }
+
+  .faq-intro {
+    position: static;
+  }
 }
 
 @media (max-width: 767px) {
   :root {
     --container-pad: var(--raw-space-20);
+  }
+
+  .header-inner {
+    gap: var(--raw-space-12);
+    flex-wrap: nowrap;
   }
 
   .nav-link,
@@ -1038,6 +1275,23 @@ html.js .reveal.is-visible {
   .btn-header {
     min-height: 44px;
     padding: 8px 16px;
+  }
+
+  .hero {
+    padding-top: var(--raw-space-32);
+    padding-bottom: var(--raw-space-24);
+  }
+
+  .hero-main {
+    gap: var(--raw-space-16);
+  }
+
+  .hero-grid {
+    gap: var(--raw-space-24);
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 11vw, 3.25rem);
   }
 
   .hero-actions {
@@ -1062,6 +1316,22 @@ html.js .reveal.is-visible {
     padding: var(--raw-space-12) 0;
   }
 
+  .anchor-row:last-child {
+    border-bottom: none;
+  }
+
+  .stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--raw-space-8) var(--raw-space-20);
+  }
+
+  .stack-list li {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
   .seg-control {
     width: 100%;
     grid-template-columns: 1fr;
@@ -1075,6 +1345,9 @@ html.js .reveal.is-visible {
   .seg-tab {
     border-radius: var(--raw-radius-sm);
     min-height: 44px;
+    white-space: normal;
+    text-align: left;
+    padding: 10px 14px;
   }
 
   .seg-tab[aria-selected="true"] {
@@ -1083,17 +1356,13 @@ html.js .reveal.is-visible {
   }
 
   .ledger-row {
-    grid-template-columns: 1fr auto;
-    gap: var(--raw-space-4) var(--raw-space-16);
+    grid-template-columns: 1fr;
+    gap: var(--raw-space-4);
     padding-block: var(--raw-space-16);
   }
 
   .ledger-val {
-    text-align: right;
-  }
-
-  .ledger-note {
-    grid-column: 1 / -1;
+    text-align: left;
   }
 
   .services-split {
@@ -1111,8 +1380,19 @@ html.js .reveal.is-visible {
     border-bottom: none;
   }
 
-  .offer-cta {
+  .offer-meta-line,
+  .bundle-meta {
+    flex-direction: column;
+    gap: var(--raw-space-4);
+  }
+
+  .offer-cta,
+  .bundle-action .btn {
     width: 100%;
+  }
+
+  .bundle-row {
+    padding: var(--raw-space-24) var(--raw-space-20);
   }
 
   .services-foot {
@@ -1130,6 +1410,11 @@ html.js .reveal.is-visible {
     border-bottom: none;
     border-left: none;
     border-right: none;
+  }
+
+  .dialog-head,
+  .dialog-form {
+    padding-inline: var(--raw-space-20);
   }
 
   .footer-inner {

@@ -42,8 +42,10 @@
       <a class="wordmark" href="#top">Aum Vasava</a>
 
       <nav class="header-nav" aria-label="Primary">
+        <a class="nav-link" href="#problems">Problems</a>
         <a class="nav-link" href="#proof">Proof</a>
         <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#faq">FAQ</a>
 
         <button class="theme-btn" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
           <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -99,7 +101,48 @@
       </div>
     </section>
 
-    <!-- Band 2: Interactive Before / After Proof -->
+    <!-- Supported Stack Strip -->
+    <section class="stack-strip" aria-label="Supported platforms and standards">
+      <div class="container">
+        <ul class="stack-list">
+          <li>Shopify &amp; Plus</li>
+          <li>Customer Events</li>
+          <li>GA4</li>
+          <li>Google Ads</li>
+          <li>Meta CAPI</li>
+          <li>Consent Mode v2</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Band 2: Why Stores Lose Revenue -->
+    <section class="band reveal" id="problems" aria-labelledby="problems-heading">
+      <div class="container">
+        <div class="band-head">
+          <h2 class="band-title" id="problems-heading">Why your numbers stop matching</h2>
+          <p class="band-sub">Most Shopify stores lose attribution and mobile speed silently until ad ROAS drops.</p>
+        </div>
+
+        <div class="three-col-split">
+          <article class="split-col">
+            <h3 class="col-title">Missing &amp; double-counted orders</h3>
+            <p class="col-body">GA4 shows fewer orders than Shopify while Meta and Google Ads both claim the same purchase. Smart bidding optimizes on bad signals and wastes spend.</p>
+          </article>
+
+          <article class="split-col">
+            <h3 class="col-title">Legacy checkout &amp; March 1, 2027 cutoff</h3>
+            <p class="col-body">Non-Plus checkout.liquid scripts retired August 26, 2026, and Shopify removes storefront ScriptTag on March 1, 2027. Unmigrated pixels silently drop checkout and EU/UK consent data.</p>
+          </article>
+
+          <article class="split-col">
+            <h3 class="col-title">Ghost scripts from uninstalled apps</h3>
+            <p class="col-body">Apps you deleted months ago leave blocking scripts and duplicate tags in theme.liquid, slowing mobile product pages and hurting paid conversion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Interactive Before / After Proof -->
     <section class="band reveal" id="proof" aria-labelledby="proof-heading">
       <div class="container">
         <div class="proof-top">
@@ -193,56 +236,131 @@
       </div>
     </section>
 
-    <!-- Band 3: Fixed-Price Services -->
+    <!-- Band 4: Fixed-Scope Services & Full-Stack Bundle -->
     <section class="band reveal" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="services-head">
-          <h2 class="band-title" id="services-heading">Fixed-price engagements.</h2>
+          <h2 class="band-title" id="services-heading">Fixed-scope engagements.</h2>
           <span class="mode-tag" id="mode-tag" hidden>Agency white-label rates</span>
         </div>
 
         <div class="services-split">
           <article class="offer">
             <h3 class="offer-title">Checkout Extensibility, Web Pixels &amp; Consent Mode v2</h3>
-            <div class="offer-price-line">
-              <span class="offer-price mono" id="pkg1-price">$950-$1,800</span>
+            <div class="offer-meta-line">
               <span class="offer-term mono" id="pkg1-term">4-5 days</span>
+              <span class="offer-quote" id="pkg1-price">Fixed quote after 5-min audit</span>
             </div>
-            <p class="offer-mode-note" id="pkg1-note" hidden>Flat wholesale rate with white-label Loom handover.</p>
+            <p class="offer-subhead">What's included</p>
             <ul class="offer-list">
-              <li>Shopify Customer Events custom pixel</li>
-              <li>Consent Mode v2 wired to Customer Privacy API</li>
-              <li>GA4, Google Ads, and Meta <code>event_id</code> deduplication</li>
-              <li>End-to-end Bogus Gateway purchase verification</li>
+              <li>Custom Shopify Customer Events Web Pixel (<code>checkout_completed</code> + full funnel)</li>
+              <li>Google Consent Mode v2 wired to Shopify Customer Privacy API</li>
+              <li>GA4, Google Ads, and Meta <code>event_id</code> purchase deduplication</li>
+              <li>End-to-end Bogus Gateway checkout verification in GA4 Realtime + DevTools Network</li>
+              <li>Written technical handover &amp; rollback documentation</li>
             </ul>
-            <button class="offer-cta" type="button" data-open-audit data-package="Checkout & Consent Mode v2">Request this package</button>
+            <button class="offer-cta" type="button" data-open-audit data-package="Checkout Extensibility, Web Pixels & Consent Mode v2">Request tracking audit</button>
           </article>
 
           <article class="offer">
             <h3 class="offer-title">Duplicate Tag, Ghost Script &amp; Mobile Speed Cleanup</h3>
-            <div class="offer-price-line">
-              <span class="offer-price mono" id="pkg2-price">$750-$1,200</span>
+            <div class="offer-meta-line">
               <span class="offer-term mono" id="pkg2-term">3-5 days</span>
+              <span class="offer-quote" id="pkg2-price">Fixed quote after 5-min audit</span>
             </div>
-            <p class="offer-mode-note" id="pkg2-note" hidden>Flat wholesale rate for white-label staging cleanup.</p>
+            <p class="offer-subhead">What's included</p>
             <ul class="offer-list">
-              <li>Duplicate GA4, Ads, and Meta tag removal</li>
-              <li>Uninstalled app ghost script purge</li>
-              <li>Mobile CWV cleanup (<code>LCP &lt;= 2.5s</code>, <code>INP &lt;= 200ms</code>, <code>CLS &lt;= 0.1</code> targets)</li>
-              <li>Built on a duplicated staging theme first</li>
+              <li>Full <code>theme.liquid</code> &amp; Network waterfall tag audit (Themes-only collaborator access)</li>
+              <li>Removal of duplicate GA4, Google Ads, Merchant Center, and Meta tags</li>
+              <li>Purge of leftover ghost scripts from uninstalled Shopify apps</li>
+              <li>Mobile Core Web Vitals cleanup (<code>LCP &lt;= 2.5s</code>, <code>INP &lt;= 200ms</code>, <code>CLS &lt;= 0.1</code> targets)</li>
+              <li>Built and QA-tested on a duplicated staging theme before publishing</li>
             </ul>
-            <button class="offer-cta" type="button" data-open-audit data-package="Tag & Speed Cleanup">Request cleanup audit</button>
+            <button class="offer-cta" type="button" data-open-audit data-package="Duplicate Tag, Ghost Script & Mobile Speed Cleanup">Request cleanup audit</button>
           </article>
         </div>
 
+        <article class="bundle-row">
+          <div class="bundle-main">
+            <h3 class="offer-title bundle-title">Full-Stack Bundle: Tracking Migration + Storefront Speed Cleanup</h3>
+            <div class="bundle-meta">
+              <span class="offer-term mono" id="bundle-term">5-7 days</span>
+              <span class="offer-quote" id="bundle-price">Bundled below standalone rates</span>
+            </div>
+            <p class="bundle-copy">Includes every deliverable from both packages in a single staging sprint: complete Customer Events &amp; Consent Mode v2 migration plus full duplicate-tag and ghost-script theme cleanup, verified end-to-end before launch.</p>
+          </div>
+          <div class="bundle-action">
+            <button class="btn btn-primary" type="button" data-open-audit data-package="Full-Stack Bundle (Both Packages)">Request bundle audit</button>
+          </div>
+        </article>
+
         <div class="services-foot">
           <p class="safety-line">Built on a duplicated staging theme with Collaborator access. You own 100% of the code.</p>
-          <button class="inline-toggle" type="button" id="mode-toggle">Paid-media agency? View white-label rates</button>
+          <button class="inline-toggle" type="button" id="mode-toggle">Paid-media agency? View white-label partner rates</button>
         </div>
       </div>
     </section>
 
-    <!-- Band 4: Closing CTA -->
+    <!-- Band 5: Safe 3-Step Delivery -->
+    <section class="band reveal" id="delivery" aria-labelledby="delivery-heading">
+      <div class="container">
+        <div class="band-head">
+          <h2 class="band-title" id="delivery-heading">Safe 3-step delivery</h2>
+        </div>
+
+        <div class="three-col-split">
+          <article class="split-col">
+            <h3 class="col-title">1. Free 5-minute Loom audit</h3>
+            <p class="col-body">Send your URL. You get a quick Loom showing exact duplicate tags, console errors, and a locked fixed quote.</p>
+          </article>
+
+          <article class="split-col">
+            <h3 class="col-title">2. Safe staging build</h3>
+            <p class="col-body">Collaborator access only, zero customer PII. Theme edits run on a duplicated staging copy and pixels run inside Shopify's isolated sandbox.</p>
+          </article>
+
+          <article class="split-col">
+            <h3 class="col-title">3. Live verification &amp; handover</h3>
+            <p class="col-body">Verified in GA4 Realtime and DevTools Network with a test order. You own 100% of the code with zero monthly app fees.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Common Questions -->
+    <section class="band reveal" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <h2 class="band-title" id="faq-heading">Common questions</h2>
+          <p class="band-sub">Straight answers before you share collaborator access.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-q">Will GA4 ever match Shopify orders 100%?</summary>
+            <p class="faq-a">No. Visitors who decline cookies and browsers with ad blockers create a small gap between backend Shopify orders and client-side GA4 reports. Wiring Consent Mode v2 and shared <code>event_id</code> deduplication closes what is fixable without double-counting.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Do I need Shopify Plus for Custom Web Pixels?</summary>
+            <p class="faq-a">No. Shopify Customer Events custom pixels work across Basic, Grow, Advanced, and Plus stores. You get sandboxed checkout and purchase tracking without upgrading to Plus.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Will this break my live theme or checkout?</summary>
+            <p class="faq-a">Theme changes happen only on a duplicated staging copy with a rollback backup. Pixels run inside Shopify's isolated sandbox and are verified with a test order before publishing live.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Are there any ongoing monthly fees after delivery?</summary>
+            <p class="faq-a">No. You pay once for the scoped build and own 100% of the pixel code, theme edits, and container configuration with zero recurring app lock-in.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">How is the fixed quote calculated?</summary>
+            <p class="faq-a">The quote depends on active ad channels (GA4, Google Ads, Meta, Merchant Center), consent/CMP complexity, and how many legacy scripts need cleanup. You receive a locked fixed quote after the 5-minute audit before any work starts.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 7: Closing CTA -->
     <section class="band band-closing reveal" aria-labelledby="closing-heading">
       <div class="container closing-inner">
         <h2 class="closing-title" id="closing-heading">Want a 5-minute Loom audit of your storefront tags?</h2>
@@ -287,9 +405,10 @@
           <label for="audit-package">Package</label>
           <div class="select-wrap">
             <select id="audit-package" name="package">
-              <option value="Checkout & Consent Mode v2">Checkout Extensibility, Web Pixels &amp; Consent Mode v2</option>
-              <option value="Tag & Speed Cleanup">Duplicate Tag, Ghost Script &amp; Mobile Speed Cleanup</option>
-              <option value="Not sure - audit first" selected>Not sure - audit first</option>
+              <option value="Not sure - 5-min audit first" selected>Not sure - 5-min audit first</option>
+              <option value="Checkout Extensibility, Web Pixels & Consent Mode v2">Checkout Extensibility, Web Pixels &amp; Consent Mode v2</option>
+              <option value="Duplicate Tag, Ghost Script & Mobile Speed Cleanup">Duplicate Tag, Ghost Script &amp; Mobile Speed Cleanup</option>
+              <option value="Full-Stack Bundle (Both Packages)">Full-Stack Bundle (Both Packages)</option>
             </select>
             <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m6 9 6 6 6-6"/>

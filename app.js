@@ -34,16 +34,16 @@ var reveals=document.querySelectorAll('.reveal');
 if('IntersectionObserver'in window&&reveals.length){
   var io=new IntersectionObserver(function(es){
     es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target);}});
-  },{threshold:0.08});
+  },{threshold:0.06});
   reveals.forEach(function(el){io.observe(el);});
 }else{reveals.forEach(function(el){el.classList.add('is-visible');});}
 var tabs=document.querySelectorAll('[data-proof-tab]'),ind=$('seg-indicator'),bp=$('ledger-before'),ap=$('ledger-after'),sl=$('proof-source-line');
+function activeTab(){return document.querySelector('[data-proof-tab][aria-selected="true"]');}
 function moveInd(tab){
-  if(!ind||!tab)return;
+  if(!ind||!tab||window.innerWidth<768)return;
   ind.style.width=tab.offsetWidth+'px';
   ind.style.transform='translateX('+(tab.offsetLeft-4)+'px)';
 }
-function activeTab(){return document.querySelector('[data-proof-tab][aria-selected="true"]');}
 tabs.forEach(function(tab){
   tab.addEventListener('click',function(){
     var k=tab.getAttribute('data-proof-tab');
@@ -56,15 +56,19 @@ tabs.forEach(function(tab){
 moveInd(activeTab());
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){moveInd(activeTab());});
 window.addEventListener('resize',function(){moveInd(activeTab());});
-var isAgency=false,mTag=$('mode-tag'),p1=$('pkg1-price'),t1=$('pkg1-term'),n1=$('pkg1-note'),p2=$('pkg2-price'),t2=$('pkg2-term'),n2=$('pkg2-note'),mBtn=$('mode-toggle');
+var isAgency=false,mTag=$('mode-tag'),p1=$('pkg1-price'),p2=$('pkg2-price'),pb=$('bundle-price'),mBtn=$('mode-toggle');
+function setQuote(el,text,agency){
+  if(!el)return;
+  el.textContent=text;
+  el.classList.toggle('is-agency',agency);
+}
 function setAgency(on,sync){
   isAgency=on;
-  if(mTag)mTag.hidden=!on;if(n1)n1.hidden=!on;if(n2)n2.hidden=!on;
-  if(p1)p1.textContent=on?'$650':'$950-$1,800';
-  if(t1)t1.textContent=on?'flat wholesale / 4-5 days':'4-5 days';
-  if(p2)p2.textContent=on?'$550':'$750-$1,200';
-  if(t2)t2.textContent=on?'flat wholesale / 3-5 days':'3-5 days';
-  if(mBtn)mBtn.textContent=on?'Viewing white-label rates. Switch to direct pricing':'Paid-media agency? View white-label rates';
+  if(mTag)mTag.hidden=!on;
+  setQuote(p1,on?'$650 flat wholesale':'Fixed quote after 5-min audit',on);
+  setQuote(p2,on?'$550 flat wholesale':'Fixed quote after 5-min audit',on);
+  setQuote(pb,on?'$1,050 flat wholesale':'Bundled below standalone rates',on);
+  if(mBtn)mBtn.textContent=on?'Viewing white-label partner rates. Switch to direct view':'Paid-media agency? View white-label partner rates';
   if(sync&&history.replaceState){
     var u=new URL(location.href);
     on?u.searchParams.set('mode','agency'):u.searchParams.delete('mode');
@@ -76,7 +80,7 @@ if(mBtn)mBtn.addEventListener('click',function(){setAgency(!isAgency,true);});
 var dlg=$('audit-dialog'),cBtn=$('dialog-close'),urlEl=$('audit-url'),pkgEl=$('audit-package'),noteEl=$('audit-note'),mLink=$('mailto-submit'),dBtn=$('copy-draft'),st=$('dialog-status');
 function getDraft(){
   var s=(urlEl&&urlEl.value.trim())||'[your store URL]';
-  var p=(pkgEl&&pkgEl.value)||'Not sure - audit first';
+  var p=(pkgEl&&pkgEl.value)||'Not sure - 5-min audit first';
   var n=(noteEl&&noteEl.value.trim())||'';
   var sub=(isAgency?'[Agency] ':'')+'Shopify Tracking Audit: '+p;
   var ls=['Hi Aum,','','Store URL: '+s,'Package: '+p];
