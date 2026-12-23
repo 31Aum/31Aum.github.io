@@ -782,28 +782,7 @@ html.js .reveal.is-visible {
    Services & Full-Stack Bundle (#services)
    ========================================================================= */
 .services-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--raw-space-12);
   margin-bottom: var(--raw-space-40);
-}
-
-.agency-banner {
-  margin: 0;
-  padding: var(--raw-space-12) var(--raw-space-16);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--btn-radius);
-  background-color: var(--color-accent-tint);
-  color: var(--color-accent-text);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.45;
-  width: 100%;
-}
-
-.agency-banner[hidden] {
-  display: none;
 }
 
 .services-split {
@@ -850,13 +829,6 @@ html.js .reveal.is-visible {
 .offer-quote {
   font-size: 0.875rem;
   color: var(--color-ink-secondary);
-}
-
-.offer-quote.is-agency {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  color: var(--color-accent-text);
 }
 
 .offer-subhead {

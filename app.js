@@ -46,23 +46,6 @@ if('IntersectionObserver'in window&&reveals.length){
   reveals.forEach(function(el){io.observe(el);});
 }else{reveals.forEach(function(el){el.classList.add('is-visible');});}
 
-/* URL-only agency wholesale mode (?mode=agency) */
-var isAgency=false,mBanner=$('mode-banner'),p1=$('pkg1-price'),p2=$('pkg2-price'),pb=$('bundle-price');
-function setQuote(el,text){
-  if(!el)return;
-  el.textContent=text;
-  el.classList.add('is-agency');
-}
-try{
-  if(new URLSearchParams(location.search).get('mode')==='agency'){
-    isAgency=true;
-    if(mBanner)mBanner.hidden=false;
-    setQuote(p1,'$650 flat wholesale | White-label handover');
-    setQuote(p2,'$550 flat wholesale | White-label staging cleanup');
-    setQuote(pb,'$1,050 flat wholesale | White-label full sprint');
-  }
-}catch(e){}
-
 /* Service CTAs pre-select #contact-package */
 var pkgSelect=$('contact-package');
 document.querySelectorAll('[data-select-package]').forEach(function(link){
@@ -153,7 +136,6 @@ if(form&&subBtn&&status){
     fd.set('email',okEmail);
     fd.set('store_url',okUrl);
     if(msgEl)fd.set('message',msgEl.value.trim().slice(0,1500));
-    if(isAgency)fd.set('inquiry_type','White-label agency partner');
     var payload={};
     fd.forEach(function(v,k){payload[k]=v;});
     fetch('https://api.web3forms.com/submit',{
