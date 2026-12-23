@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aumvasava.me/sitemap.xml
